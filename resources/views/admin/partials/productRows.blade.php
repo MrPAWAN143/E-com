@@ -2,7 +2,7 @@
 
 
 @foreach($products as $product)
- <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
+ <tr class="bg-white border-b ">
      <td class="px-6 py-4">{{ $loop->iteration + $products->firstItem() - 1 }}</td>
      <td class="px-6 py-4">{{ $product->product_name }}</td>
      <td class="px-6 py-4">{{ $product->slug }}</td>

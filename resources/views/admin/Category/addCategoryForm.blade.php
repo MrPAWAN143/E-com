@@ -3,12 +3,12 @@
 @section('title' , "Product List" )
 
 @section('showForm')
-<section class="container bg-white dark:bg-gray-900">
+<section class="container bg-white ">
     <div class="py-2 px-4 mx-auto  lg:py-2">
         <div class="flex justify-between items-center">
-            <h2 class="mb-4 text-xl font-bold text-gray-900 dark:text-white">Add a new Category</h2>
+            <h2 class="mb-4 text-xl font-bold text-gray-900">Add a new Category</h2>
 
-            <p class="text-gray-500 dark:text-gray-400"> <a href="{{route('category-list')}}" class="inline-flex items-center font-medium text-blue-600 dark:text-blue-500 hover:underline">
+            <p class="text-gray-500 "> <a href="{{route('category-list')}}" class="inline-flex items-center font-medium text-blue-600 hover:underline">
                     Category List
                     <svg class="w-4 h-4 ms-2 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 10">
                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 5h12m0 0L9 1m4 4L9 9" />
@@ -19,34 +19,34 @@
         <form class="addCategory" enctype="multipart/form-data">
             <div class="grid gap-4 sm:grid-cols-2 sm:gap-6">
                 <div class="w-full">
-                    <label for="name" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Category Name</label>
-                    <input type="text" name="name" id="name" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" placeholder="Type product name" required="">
+                    <label for="name" class="block mb-2 text-sm font-medium text-gray-900">Category Name</label>
+                    <input type="text" name="name" id="name" class=" border border-gray-300 text-gray-900 text-sm rounded-lg  block w-full p-2.5" placeholder="Type product name" required="">
                 </div>
                 <div class="w-full">
-                    <label for="slug" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Slug</label>
-                    <input type="text" name="slug" id="slug" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" placeholder="Slug">
+                    <label for="slug" class="block mb-2 text-sm font-medium text-gray-900 ">Slug</label>
+                    <input type="text" name="slug" id="slug" class="border border-gray-300 text-gray-900 text-sm rounded-lg  block w-full p-2.5" placeholder="Slug">
                 </div>
                 <div class="w-full">
-                    <label for="meta_title" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Meta Title</label>
-                    <input type="text" name="meta_title" id="meta_title" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" placeholder="Meta Title">
+                    <label for="meta_title" class="block mb-2 text-sm font-medium text-gray-900 ">Meta Title</label>
+                    <input type="text" name="meta_title" id="meta_title" class="border border-gray-300 text-gray-900 text-sm rounded-lg  block w-full p-2.5" placeholder="Meta Title">
                 </div>
                 <div class="w-full">
-                    <label for="meta_description" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Meta Description</label>
-                    <input type="text" name="meta_description" id="meta_description" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" placeholder="Meta Decription">
+                    <label for="meta_description" class="block mb-2 text-sm font-medium text-gray-900 ">Meta Description</label>
+                    <input type="text" name="meta_description" id="meta_description" class="border border-gray-300 text-gray-900 text-sm rounded-lg  block w-full p-2.5" placeholder="Meta Description">
                 </div>
                 <div class="w-full">
-                    <label for="meta_keywords" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Meta Keyword</label>
-                    <input type="text" name="meta_keywords" id="meta_keywords" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" placeholder="Meta Decription">
+                    <label for="meta_keywords" class="block mb-2 text-sm font-medium text-gray-900 ">Meta Keyword</label>
+                    <input type="text" name="meta_keywords" id="meta_keywords" class=" border border-gray-300 text-gray-900 text-sm rounded-lg  block w-full p-2.5" placeholder="Meta Keywords">
                 </div>
                 <div class="sm:col-span-2">
                     <div class="flex items-center justify-center w-full">
-                        <label for="dropzone-file" class="flex flex-col items-center justify-center w-full h-40 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 dark:hover:bg-gray-800 dark:bg-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:hover:border-gray-500 ">
+                        <label for="dropzone-file" class="flex flex-col items-center justify-center w-full h-40 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer ">
                             <div class="flex flex-col items-center justify-center pt-5 pb-6">
-                                <svg class="w-8 h-8 mb-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 16">
+                                <svg class="w-8 h-8 mb-4 text-gray-500 " aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 16">
                                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2" />
                                 </svg>
-                                <p class="mb-2 text-sm text-gray-500 dark:text-gray-400"><span class="font-semibold">Click to upload</span> or drag and drop</p>
-                                <p class="text-xs text-gray-500 dark:text-gray-400">PNG, JPG, WEBP</p>
+                                <p class="mb-2 text-sm text-gray-500 "><span class="font-semibold">Click to upload</span> or drag and drop</p>
+                                <p class="text-xs text-gray-500 ">PNG, JPG, WEBP</p>
                             </div>
                             <input id="dropzone-file" name="image" type="file" class="hidden" />
                         </label>
@@ -54,28 +54,23 @@
                 </div>
 
                 <div class="sm:col-span-2">
-                    <label for="description" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Description</label>
-                    <textarea id="ckeditor" name="description" rows="8" class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" placeholder="Your description here"></textarea>
+                    <label for="description" class="block mb-2 ">Description</label>
+                    <textarea id="ckeditor" name="description" rows="8" class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border " placeholder="Your description here"></textarea>
                 </div>
             </div>
-            <button type="submit" class="mt-3 text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800">
+            <button type="submit" class="mt-3 text-white bg-blue-700 hover:bg-blue-800  font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 ">
                 Add Category
             </button>
         </form>
     </div>
 </section>
 
-
-
-
 @endsection
 
 
 @section('javascript')
 <script type="module">
-    CKEDITOR.replace('ckeditor');
-
-
+    // CKEDITOR.replace('ckeditor');
 
     $('.addCategory').on('submit', function(e) {
         e.preventDefault()
@@ -123,13 +118,7 @@
                 $('.container').show();
                 $('.loaderBtn').hide();
             }
-
-
-
         })
-
-
-
     })
 
     const url = {
