@@ -6,34 +6,34 @@
          </a>
       </div>
 
-      <div class="w-72 bg-gray-800 text-white flex flex-col p-4 space-y-6 overflow-y-auto sticky top-0 h-screen shadow-lg z-10 dashboard-sidebar">
+      <div class="w-72 bg-white text-gray-800 flex flex-col p-4 space-y-6 overflow-y-auto sticky top-0 h-screen shadow-lg z-10 dashboard-sidebar">
 
          <!-- Search Docs Section -->
          <div class="mt-auto">
-            <input type="text" placeholder="Search..." class="w-full py-2 px-3 bg-gray-700 rounded text-white">
+            <input type="text" placeholder="Search..." class="w-full py-2 px-3 bg-gray-100 rounded text-gray-800 border-1 border-gray-300 focus:border-1 focus:outline-none focus:ring-0">
          </div>
          <!-- Homepage Section -->
          <div>
-            <p class="uppercase text-xs text-gray-400 mb-2">Homepage</p>
+            <p class="uppercase text-xs text-gray-500 mb-2">Homepage</p>
 
             <a href="#" class="block py-2 px-3 rounded bg-gradient-to-r from-blue-800 to-blue-900 text-white"> E-commerce</a>
-            <a href="#" class="block py-2 px-3 rounded hover:bg-gray-700 text-gray-300">Project</a>
-            <a href="#" class="block py-2 px-3 rounded hover:bg-gray-700 text-gray-300">CRM</a>
-            <a href="#" class="block py-2 px-3 rounded hover:bg-gray-700 flex items-center justify-between">
+            <a href="#" class="block py-2 px-3 rounded hover:bg-gray-100 text-gray-700">Project</a>
+            <a href="#" class="block py-2 px-3 rounded hover:bg-gray-100 text-gray-700">CRM</a>
+            <a href="#" class="block py-2 px-3 rounded hover:bg-gray-100 flex items-center justify-between">
                <span>Analytics</span>
             </a>
-            <a href="#" class="block py-2 px-3 rounded hover:bg-gray-700 flex items-center justify-between">
+            <a href="#" class="block py-2 px-3 rounded hover:bg-gray-100 flex items-center justify-between">
                <span>HRM</span>
             </a>
          </div>
 
          <!-- Apps Section -->
          <div>
-            <p class="uppercase text-xs text-gray-400 mb-2">Apps</p>
+            <p class="uppercase text-xs text-gray-500 mb-2">Apps</p>
 
             <!-- E-commerce Dropdown -->
             <div>
-               <button class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-700 rounded toggle-group" data-target="#ecomMenu">
+               <button class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group" data-target="#ecomMenu">
                   <span>E-commerce</span>
                   <svg class="w-4 h-4 transition-transform transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -45,14 +45,14 @@
                   <!-- Super admin Submenu -->
 
                   @if(auth()->user()->user_type == 'super_admin')
-                  <button class="w-full flex items-center justify-between px-2 py-1 bg-gray-700 rounded toggle-group" data-target="#superAdmin">
+                  <button class="w-full flex items-center justify-between px-2 py-1 bg-gray-100 rounded toggle-group" data-target="#superAdmin">
                      <span>Super Admin</span>
                      <svg class="w-4 h-4 transition-transform transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                      </svg>
                   </button>
                   <div id="superAdmin" class="ml-4 mt-1 hidden space-y-1">
-                     <button class="w-full flex items-center justify-between px-2 py-1 bg-gray-500 rounded toggle-group" data-target="#vendor">
+                     <button class="w-full flex items-center justify-between px-2 py-1 bg-gray-100 rounded toggle-group" data-target="#vendor">
                         <span>Vendors</span>
                         <svg class="w-4 h-4 transition-transform transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -65,7 +65,7 @@
                         <a href="{{route('add-category')}}" class="block py-1 text-sm hover:underline">Active Vendor</a>
                         <a href="{{route('add-category')}}" class="block py-1 text-sm hover:underline">Inactive Vendor</a>
                      </div>
-                     <button class="w-full flex items-center justify-between px-2 py-1 bg-gray-500 rounded toggle-group" data-target="#users">
+                     <button class="w-full flex items-center justify-between px-2 py-1 bg-gray-100 rounded toggle-group" data-target="#users">
                         <span>Users</span>
                         <svg class="w-4 h-4 transition-transform transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -78,7 +78,7 @@
                         <a href="{{route('add-category')}}" class="block py-1 text-sm hover:underline">Inactive User</a>
                      </div>
 
-                     <button class="w-full flex items-center justify-between px-2 py-1 bg-gray-500 rounded toggle-group" data-target="#category">
+                     <button class="w-full flex items-center justify-between px-2 py-1 bg-gray-100 rounded toggle-group" data-target="#category">
                         <span>Category</span>
                         <svg class="w-4 h-4 transition-transform transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -87,14 +87,14 @@
 
                      <div id="category" class="ml-4 mt-1 hidden space-y-1">
                         <a href="{{route('add-category')}}" class="block py-1 text-sm hover:underline">Add Category</a>
-                        <a href="{{route('add-category')}}" class="block py-1 text-sm hover:underline">Update Category</a>
+                        <!-- <a href="{{route('add-category')}}" class="block py-1 text-sm hover:underline">Update Category</a> -->
                         <a href="{{route('category-list')}}" class="block py-1 text-sm hover:underline">List Category</a>
                      </div>
 
 
 
 
-                     <button class="w-full flex items-center justify-between px-2 py-1 bg-gray-500 rounded toggle-group" data-target="#subcategory">
+                     <button class="w-full flex items-center justify-between px-2 py-1 bg-gray-100 rounded toggle-group" data-target="#subcategory">
                         <span>Sub Category</span>
                         <svg class="w-4 h-4 transition-transform transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -110,7 +110,7 @@
                   @endif
 
                   @if(auth()->user()->user_type == 'admin')
-                  <button class="w-full flex items-center justify-between px-2 py-1 bg-gray-700 rounded toggle-group" data-target="#categoryMenu">
+                  <button class="w-full flex items-center justify-between px-2 py-1 bg-gray-100 rounded toggle-group" data-target="#categoryMenu">
                      <span>Category</span>
                      <svg class="w-4 h-4 transition-transform transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -121,7 +121,7 @@
                   </div>
                   @endif
                   <!-- Admin Submenu -->
-                  <button class="w-full flex items-center justify-between px-2 py-1 bg-gray-700 rounded toggle-group" data-target="#adminMenu">
+                  <button class="w-full flex items-center justify-between px-2 py-1 bg-gray-100 rounded toggle-group" data-target="#adminMenu">
                      <span>Admin</span>
                      <svg class="w-4 h-4 transition-transform transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -139,7 +139,7 @@
 
                   </div>
                   <!-- Customer Submenu -->
-                  <button class="w-full flex items-center justify-between px-2 py-1 bg-gray-700 rounded toggle-group" data-target="#customerMenu">
+                  <button class="w-full flex items-center justify-between px-2 py-1 bg-gray-100 rounded toggle-group" data-target="#customerMenu">
                      <span>Customer</span>
                      <svg class="w-4 h-4 transition-transform transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -154,7 +154,7 @@
 
             <!-- CRM Dropdown -->
             <div class="mt-2">
-               <button class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-700 rounded toggle-group" data-target="#crmMenu">
+               <button class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group" data-target="#crmMenu">
                   <span>CRM</span>
                   <svg class="w-4 h-4 transition-transform transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -167,19 +167,19 @@
             </div>
 
             <!-- Others -->
-            <a href="#" class="block px-3 py-2 hover:bg-gray-700 rounded mt-2">📧 E-mail</a>
-            <a href="#" class="block px-3 py-2 hover:bg-gray-700 rounded">📋 Kanban</a>
-            <a href="#" class="block px-3 py-2 hover:bg-gray-700 rounded">💬 Chat</a>
+            <a href="#" class="block px-3 py-2 hover:bg-gray-100 rounded mt-2">📧 E-mail</a>
+            <a href="#" class="block px-3 py-2 hover:bg-gray-100 rounded">📋 Kanban</a>
+            <a href="#" class="block px-3 py-2 hover:bg-gray-100 rounded">💬 Chat</a>
          </div>
 
 
          <!-- Pages Section -->
          <div>
-            <p class="uppercase text-xs text-gray-400 mb-2">Pages</p>
-            <a href="#" class="block py-2 px-3 rounded hover:bg-gray-700 text-gray-300">Starter</a>
-            <a href="#" class="block py-2 px-3 rounded hover:bg-gray-700 text-gray-300">Notifications</a>
-            <a href="#" class="block py-2 px-3 rounded hover:bg-gray-700 text-gray-300">Events</a>
-            <button class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-700 rounded toggle-group" data-target="#authMenu">
+            <p class="uppercase text-xs text-gray-500 mb-2">Pages</p>
+            <a href="#" class="block py-2 px-3 rounded hover:bg-gray-100 text-gray-700">Starter</a>
+            <a href="#" class="block py-2 px-3 rounded hover:bg-gray-100 text-gray-700">Notifications</a>
+            <a href="#" class="block py-2 px-3 rounded hover:bg-gray-100 text-gray-700">Events</a>
+            <button class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group" data-target="#authMenu">
                <span>Authentication</span>
                <svg class="w-4 h-4 transition-transform transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -189,15 +189,15 @@
                <a href="#" class="block py-1 text-sm hover:underline">Login</a>
                <a href="#" class="block py-1 text-sm hover:underline">Signup</a>
             </div>
-            <a href="#" class="block py-2 px-3 rounded hover:bg-gray-700 text-gray-300">Error 404</a>
+            <a href="#" class="block py-2 px-3 rounded hover:bg-gray-100 text-gray-700">Error 404</a>
          </div>
 
          <!-- Misc Section -->
          <div>
-            <p class="uppercase text-xs text-gray-400 mb-2">Misc</p>
-            <a href="#" class="block py-2 px-3 rounded hover:bg-gray-700 text-gray-300">Landing</a>
-            <a href="#" class="block py-2 px-3 rounded hover:bg-gray-700 text-gray-300">Account</a>
-            <button class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-700 rounded toggle-group" data-target="#pricingMenu">
+            <p class="uppercase text-xs text-gray-500 mb-2">Misc</p>
+            <a href="#" class="block py-2 px-3 rounded hover:bg-gray-100 text-gray-700">Landing</a>
+            <a href="#" class="block py-2 px-3 rounded hover:bg-gray-100 text-gray-700">Account</a>
+            <button class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group" data-target="#pricingMenu">
                <span>Pricing</span>
                <svg class="w-4 h-4 transition-transform transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -207,8 +207,8 @@
                <a href="#" class="block py-1 text-sm hover:underline">Basic</a>
                <a href="#" class="block py-1 text-sm hover:underline">Premium</a>
             </div>
-            <a href="#" class="block py-2 px-3 rounded hover:bg-gray-700 text-gray-300">FAQ</a>
-            <button class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-700 rounded toggle-group" data-target="#multiLevelMenu">
+            <a href="#" class="block py-2 px-3 rounded hover:bg-gray-100 text-gray-700">FAQ</a>
+            <button class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group" data-target="#multiLevelMenu">
                <span>Multi level</span>
                <svg class="w-4 h-4 transition-transform transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -224,8 +224,8 @@
 
          <!-- Docs Section -->
          <div>
-            <p class="uppercase text-xs text-gray-400 mb-2">Docs</p>
-            <a href="#" class="block py-2 px-3 rounded hover:bg-gray-700 text-gray-300">Guide</a>
+            <p class="uppercase text-xs text-gray-500 mb-2">Docs</p>
+            <a href="#" class="block py-2 px-3 rounded hover:bg-gray-100 text-gray-700">Guide</a>
          </div>
       </div>
    </aside>
