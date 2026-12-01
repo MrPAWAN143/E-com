@@ -8,7 +8,7 @@
         <div class="flex justify-between items-center">
             <h2 class="mb-4 text-xl font-bold text-gray-900">Edit Category</h2>
             <p class="text-gray-500">
-                <a href="{{ route('category-list') }}" class="inline-flex items-center font-medium text-blue-600 hover:underline">
+                <a href="{{ route('super_admin.category.create') }}" class="inline-flex items-center font-medium text-blue-600 hover:underline">
                     Category List
                     <svg class="w-4 h-4 ms-2 rtl:rotate-180" fill="none" viewBox="0 0 14 10">
                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -103,7 +103,7 @@
                     $('#messageTitle').text(title).removeClass('text-red-600').addClass('text-green-600');
                     $('#messageContent').text(message);
                     $('#messageModal').removeClass('hidden');
-                    window.location = "{{ route('category-list') }}";
+                    window.location = "{{ route('super_admin.category.create') }}";
                 }else {
                     $('#messageTitle').text(title).removeClass('text-green-600').addClass('text-red-600');
                     $('#messageContent').text(message);
@@ -127,7 +127,7 @@
     });
 
     const url = {
-        updateCategory: "{{ route('update-category', $category->id) }}"
+        updateCategory: "{{ route('super_admin.category.update', $category->id) }}"
     }
 </script>
 @endsection
