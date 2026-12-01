@@ -22,6 +22,7 @@
     @yield('banner')
     @yield('trust benifit section')
     @yield('category shortcuts')
+    @yield('deals of the day')
     @yield('trending product')
     @yield('shop by categories')
     @yield('ad banner')
@@ -38,6 +39,7 @@
     <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
     <script src="{{ asset('assets/js/global.js') }}"></script>
     @yield('trending-slider-js')
+    @yield('deals-slider-js')
     @yield('javascript')
     <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
     <script>
