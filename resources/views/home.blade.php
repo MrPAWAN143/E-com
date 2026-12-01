@@ -163,6 +163,9 @@
 @section('category shortcuts')
     <x-shop-category-shortcuts />
 @endsection
+@section('deals of the day')
+<x-deals-of-the-day />
+@endsection
 @section('trending product')
 
 <section class="bg-[#F8F9FB] py-14 lg:py-14" id="trending-products">
@@ -2286,5 +2289,87 @@
     )
 
 });
+</script>
+@endsection
+
+
+@section('deals-slider-js')
+<script>
+    $(document).ready(function () {
+
+        const slider = $('#deals-slick-slider');
+
+        if (slider.length && !slider.hasClass('slick-initialized')) {
+
+            slider.slick({
+                slidesToShow: 6,
+                slidesToScroll: 1,
+                infinite: true,
+                speed: 500,
+                arrows: false,
+                dots: false,
+                autoplay: true,
+                pauseOnHover: true,
+                prevArrow: $('#deals-prev'),
+                nextArrow: $('#deals-next'),
+
+                responsive: [
+                    {
+                        breakpoint: 1280,
+                        settings: { slidesToShow: 5 }
+                    },
+                    {
+                        breakpoint: 1024,
+                        settings: { slidesToShow: 4 }
+                    },
+                    {
+                        breakpoint: 768,
+                        settings: { slidesToShow: 3 }
+                    },
+                    {
+                        breakpoint: 480,
+                        settings: { slidesToShow: 3 }
+                    }
+                ]
+            });
+
+        } else {
+            console.log('Deals slider element not found or already initialized.');
+        }
+
+        // Countdown Timer
+        const timer = $('#deals-countdown');
+
+        if (timer.length && !timer.data('started')) {
+
+            timer.data('started', true);
+
+            let remaining = parseInt(timer.attr('data-seconds'), 10);
+
+            function updateCountdown() {
+
+                if (remaining <= 0) {
+                    timer.text('Deal Ended');
+                    return;
+                }
+
+                const hours = Math.floor(remaining / 3600);
+                const minutes = Math.floor((remaining % 3600) / 60);
+                const seconds = remaining % 60;
+
+                timer.text(
+                    String(hours).padStart(2, '0') + ' : ' +
+                    String(minutes).padStart(2, '0') + ' : ' +
+                    String(seconds).padStart(2, '0')
+                );
+
+                remaining--;
+            }
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        }
+
+    });
 </script>
 @endsection
