@@ -159,6 +159,10 @@
     </div>
 </section>
 @endsection
+
+@section('category shortcuts')
+    <x-shop-category-shortcuts />
+@endsection
 @section('trending product')
 
 <section class="bg-[#F8F9FB] py-14 lg:py-14" id="trending-products">

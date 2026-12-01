@@ -21,6 +21,7 @@
 
     @yield('banner')
     @yield('trust benifit section')
+    @yield('category shortcuts')
     @yield('trending product')
     @yield('shop by categories')
     @yield('ad banner')

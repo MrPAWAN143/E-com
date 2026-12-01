@@ -65,7 +65,9 @@ Route::middleware('auth')->group(function () {
 
 Route::post('/check-username', [CheckUserController::class, 'checkUsername'])->name('check.username');
 
-
+// Route::get('/about', function () {
+//     return view('about');
+// })->name('about');
 
 
 
