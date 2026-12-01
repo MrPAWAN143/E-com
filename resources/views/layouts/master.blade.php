@@ -25,6 +25,7 @@
     @yield('ad banner')
     @yield('feature product')
     @yield('New Arrivals')
+    @yield('top selling')
     @yield('content')
     @yield('userDashboard')
 
