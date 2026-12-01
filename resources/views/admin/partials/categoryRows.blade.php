@@ -16,7 +16,7 @@
     <td class="px-2 py-3">-</td>
     @if(Auth::user()->user_type == 'super_admin')
     <td class="px-2 py-3 text-right">
-        <a href="{{route('edit-category' , $cat->slug)}}" class="text-blue-600 hover:underline">Edit</a>
+        <a href="{{route('super_admin.category.edit' , $cat->slug)}}" class="text-blue-600 hover:underline">Edit</a>
     </td>
     @endif
     <td class="px-2 py-3 text-right">
