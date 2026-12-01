@@ -159,6 +159,10 @@
     </div>
 </section>
 @endsection
+
+@section('category shortcuts')
+    <x-shop-category-shortcuts />
+@endsection
 @section('trending product')
 
 <section class="bg-[#F8F9FB] py-14 lg:py-14" id="trending-products">
@@ -1552,6 +1556,369 @@
 </section>
 
 @endsection
+@section ('top selling')
+<section class="bg-[#F8F9FB] py-14 lg:py-14" id="top-selling-products">
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        {{-- Section Header --}}
+        <div class="flex items-end justify-between gap-5 mb-10">
+
+            <div>
+                <span class="inline-flex items-center gap-2 text-[#F36B38]
+                             text-xs sm:text-sm font-bold uppercase tracking-[0.15em]">
+                    <span class="w-2 h-2 rounded-full bg-[#F36B38]"></span>
+                    MOST POPULAR
+                </span>
+
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold
+                           text-[#14243A] mt-3">
+                  Top Selling Products
+                </h2>
+
+                <p class="text-gray-500 text-sm sm:text-base mt-3 max-w-xl">
+                 Discover our most popular automotive parts, trusted for quality, performance and reliability.
+                </p>
+            </div>
+
+            {{-- Slider Controls --}}
+            <div class="flex gap-2 shrink-0">
+
+                <button type="button" id="top-selling-prev"
+                    class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white
+                           border border-gray-200 text-[#14243A]
+                           hover:bg-[#14243A] hover:text-white hover:border-[#14243A]
+                           transition-all duration-300 shadow-sm"
+                    aria-label="Previous products">
+
+                    <svg class="w-5 h-5 mx-auto" fill="none"
+                         stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-width="2" stroke-linecap="round"
+                              stroke-linejoin="round"
+                              d="M15 19l-7-7 7-7"/>
+                    </svg>
+                </button>
+
+                <button type="button" id="top-selling-next"
+                    class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white
+                           border border-gray-200 text-[#14243A]
+                           hover:bg-[#14243A] hover:text-white hover:border-[#14243A]
+                           transition-all duration-300 shadow-sm"
+                    aria-label="Next products">
+
+                    <svg class="w-5 h-5 mx-auto" fill="none"
+                         stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-width="2" stroke-linecap="round"
+                              stroke-linejoin="round"
+                              d="M9 5l7 7-7 7"/>
+                    </svg>
+                </button>
+
+            </div>
+        </div>
+
+
+        {{-- Product Slider --}}
+        <div id="top-selling-slick-slider">
+
+            @php
+                $products = [
+                    [
+                        'name' => 'Premium Engine Assembly',
+                        'category' => 'Engine Components',
+                        'image' => 'engine-parts.webp',
+                        'price' => '149.00',
+                        'old_price' => '199.00',
+                        'discount' => '25%',
+                        'rating' => '4.8',
+                        'reviews' => '24',
+                        'badge' => 'Trending',
+                        'badge_color' => 'orange',
+                    ],
+                    [
+                        'name' => 'Heavy Duty Brake Kit',
+                        'category' => 'Brake System',
+                        'image' => 'brake-system.webp',
+                        'price' => '89.00',
+                        'old_price' => '120.00',
+                        'discount' => '26%',
+                        'rating' => '4.9',
+                        'reviews' => '18',
+                        'badge' => 'Best Seller',
+                        'badge_color' => 'green',
+                    ],
+                    [
+                        'name' => 'Performance Suspension',
+                        'category' => 'Suspension',
+                        'image' => 'suspension.webp',
+                        'price' => '210.00',
+                        'old_price' => '260.00',
+                        'discount' => '19%',
+                        'rating' => '4.7',
+                        'reviews' => '32',
+                        'badge' => 'New',
+                        'badge_color' => 'navy',
+                    ],
+                    [
+                        'name' => 'Automotive Power Module',
+                        'category' => 'Electrical',
+                        'image' => 'electrical-parts.webp',
+                        'price' => '75.00',
+                        'old_price' => '99.00',
+                        'discount' => '24%',
+                        'rating' => '4.6',
+                        'reviews' => '14',
+                        'badge' => 'Hot Deal',
+                        'badge_color' => 'orange',
+                    ],
+                    [
+                        'name' => 'High Performance Oil Filter',
+                        'category' => 'Filters',
+                        'image' => 'filters.webp',
+                        'price' => '25.00',
+                        'old_price' => '35.00',
+                        'discount' => '29%',
+                        'rating' => '4.9',
+                        'reviews' => '40',
+                        'badge' => 'Top Rated',
+                        'badge_color' => 'green',
+                    ],
+                    [
+                        'name' => 'Premium Vehicle Lighting',
+                        'category' => 'Lighting',
+                        'image' => 'lighting.webp',
+                        'price' => '65.00',
+                        'old_price' => '85.00',
+                        'discount' => '23%',
+                        'rating' => '4.7',
+                        'reviews' => '21',
+                        'badge' => 'Trending',
+                        'badge_color' => 'orange',
+                    ],
+                ];
+            @endphp
+
+
+            @foreach($products as $product)
+
+                <div class="px-2.5 pb-5">
+
+                    {{-- Product Card --}}
+                    <div class="product-card group relative bg-white rounded-2xl
+                                border border-gray-100 overflow-hidden
+                                transition-all duration-300
+                                hover:shadow-[0_15px_40px_rgba(20,36,58,0.12)]
+                                hover:border-orange-100">
+
+                        {{-- Image Area --}}
+                        <div class="relative aspect-square overflow-hidden
+                                    bg-gradient-to-br from-[#F7F8FA] to-[#EEF1F5]">
+
+                            {{-- Badge --}}
+                            <span class="absolute top-4 left-4 z-20
+                                         text-xs font-bold px-3 py-1.5 rounded-full
+                                         text-white shadow-sm
+
+                                         @if($product['badge_color'] === 'orange')
+                                             bg-[#F36B38]
+                                         @elseif($product['badge_color'] === 'green')
+                                             bg-green-600
+                                         @else
+                                             bg-[#14243A]
+                                         @endif">
+
+                                {{ $product['badge'] }}
+                            </span>
+
+                            {{-- Product Image --}}
+                            <img src="{{ asset('assets/images/categories/' . $product['image']) }}"
+                                 alt="{{ $product['name'] }}"
+                                 class="w-full h-full object-cover
+                                        transition-transform duration-700
+                                        group-hover:scale-110"
+                                 loading="lazy">
+
+                            {{-- Wishlist --}}
+                            <button type="button"
+                                    aria-label="Add to wishlist"
+                                    class="absolute top-4 right-4 z-20 w-10 h-10
+                                           rounded-full bg-white/90 backdrop-blur-sm
+                                           shadow-sm flex items-center justify-center
+                                           text-gray-500
+                                           hover:text-[#F36B38] hover:scale-110
+                                           transition-all duration-300">
+
+                                <svg class="w-5 h-5" fill="none"
+                                     stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-width="1.8"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round"
+                                          d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7
+                                             11 4.6a5.5 5.5 0 0 0-7.8 7.8L12 21
+                                             l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>
+                                </svg>
+                            </button>
+
+
+                            {{-- Premium Hover Overlay --}}
+                            <div class="absolute inset-0 z-10
+                                        bg-[#14243A]/80 backdrop-blur-[2px]
+                                        opacity-0 group-hover:opacity-100
+                                        transition-all duration-300
+                                        flex items-center justify-center">
+
+                                <div class="flex flex-col gap-3 w-[80%]
+                                            transform translate-y-6
+                                            group-hover:translate-y-0
+                                            transition-transform duration-500">
+
+                                    {{-- Quick View --}}
+                                    <a href="#"
+                                       class="flex items-center justify-center gap-2
+                                              bg-white text-[#14243A]
+                                              py-3 px-4 rounded-xl
+                                              text-sm font-bold
+                                              hover:bg-gray-100 transition">
+
+                                        <svg class="w-5 h-5" fill="none"
+                                             stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-width="1.8"
+                                                  stroke-linecap="round"
+                                                  stroke-linejoin="round"
+                                                  d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z
+                                                     M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/>
+                                        </svg>
+
+                                        Quick View
+                                    </a>
+
+                                    {{-- Add to Cart --}}
+                                    <button type="button"
+                                            class="flex items-center justify-center gap-2
+                                                   bg-[#F36B38] text-white
+                                                   py-3 px-4 rounded-xl
+                                                   text-sm font-bold
+                                                   hover:bg-[#DF5728] transition">
+
+                                        <svg class="w-5 h-5" fill="none"
+                                             stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-width="1.8"
+                                                  stroke-linecap="round"
+                                                  stroke-linejoin="round"
+                                                  d="M3 3h2l2 13h11l3-9H6
+                                                     M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2z
+                                                     M17 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+                                        </svg>
+
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                        {{-- Product Info --}}
+                        <div class="p-4 sm:p-5">
+
+                            {{-- Category --}}
+                            <p class="text-[11px] font-semibold uppercase
+                                      tracking-[0.12em] text-gray-400 mb-2">
+                                {{ $product['category'] }}
+                            </p>
+
+                            {{-- Product Name --}}
+                            <h3 class="text-[#14243A] font-bold text-sm sm:text-base
+                                       leading-snug min-h-[44px]
+                                       group-hover:text-[#F36B38]
+                                       transition-colors duration-300">
+                                {{ $product['name'] }}
+                            </h3>
+
+                            {{-- Rating --}}
+                            <div class="flex items-center gap-2 mt-3">
+
+                                <div class="flex text-amber-400 text-sm tracking-tight">
+                                    ★★★★★
+                                </div>
+
+                                <span class="text-xs font-semibold text-gray-500">
+                                    {{ $product['rating'] }}
+                                </span>
+
+                                <span class="text-xs text-gray-400">
+                                    ({{ $product['reviews'] }})
+                                </span>
+                            </div>
+
+                            {{-- Price --}}
+                            <div class="flex items-center flex-wrap gap-2 mt-4">
+
+                                <span class="text-lg sm:text-xl font-extrabold
+                                            text-[#14243A]">
+                                    ${{ $product['price'] }}
+                                </span>
+
+                                <span class="text-sm text-gray-400 line-through">
+                                    ${{ $product['old_price'] }}
+                                </span>
+                            </div>
+
+                            {{-- Discount --}}
+                            <div class="mt-3">
+
+                                <span class="inline-flex items-center gap-1
+                                             text-xs font-bold text-green-700
+                                             bg-green-50 border border-green-100
+                                             px-2.5 py-1 rounded-md">
+
+                                    <svg class="w-3.5 h-3.5" fill="none"
+                                         stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-width="2"
+                                              stroke-linecap="round"
+                                              stroke-linejoin="round"
+                                              d="M5 12l4 4L19 6"/>
+                                    </svg>
+
+                                    {{ $product['discount'] }} OFF
+                                </span>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            @endforeach
+
+        </div>
+
+
+        {{-- View All --}}
+        <div class="text-center mt-10">
+
+            <a href="{{ url('/shop') }}"
+               class="inline-flex items-center gap-3
+                      bg-[#14243A] text-white px-8 py-3.5
+                      rounded-full text-sm font-bold
+                      hover:bg-[#F36B38] transition-all duration-300
+                      shadow-lg shadow-[#14243A]/10">
+
+                Explore All Products
+
+                <svg class="w-5 h-5" fill="none" stroke="currentColor"
+                     viewBox="0 0 24 24">
+                    <path stroke-width="2" stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M5 12h14m-7-7l7 7-7 7"/>
+                </svg>
+            </a>
+
+        </div>
+
+    </div>
+</section>
+@endsection
 @section('content')
 <!-- <section class="bg-black py-6">
     <div class="container mx-auto px-">
@@ -1642,7 +2009,7 @@
     <!-- </div>--> 
  <!-- </section> -->
 
-<section class="py-12 bg-white">
+<!-- <section class="py-12 bg-white">
     <div class="container mx-auto px-4">
         <h2 class="text-2xl sm:text-4xl font-extrabold text-center mb-10">TOP SELLING</h2>
         <div class="flex flex-wrap justify-center gap-6">
@@ -1667,7 +2034,7 @@
                     <span class="text-red-500 text-sm ml-1">-20%</span>
                 </p>
             </a>
-            <!-- Item 3 -->
+            
             <a href="/product/tshirt-tape-details" class="block w-full sm:w-[50%] md:w-[33%] lg:w-[22%] text-center bg-[var(--secondary-1010)] rounded-md shadow-lg p-4 hover:shadow-xl transition">
                 <img src="{{ asset('assets/images/products/shirt1.png') }}" alt="Checkered Shirt"
                     class="mx-auto w-full object-contain mb-3" />
@@ -1677,7 +2044,7 @@
                 </div>
                 <p class="text-lg text-start font-bold mt-1">$180</p>
             </a>
-            <!-- Item 4 -->
+         
             <a href="/product/tshirt-tape-details" class="block w-full sm:w-[50%] md:w-[33%] lg:w-[22%] text-center bg-[var(--secondary-1010)] rounded-md shadow-lg p-4 hover:shadow-xl transition">
                 <img src="{{ asset('assets/images/products/tshirt2.png') }}" alt="Sleeve Striped T-shirt"
                     class="mx-auto w-full object-contain mb-3" />
@@ -1692,7 +2059,7 @@
             </a>
         </div>
 
-        <!-- View All Button -->
+       
         <div class="text-center mt-10">
             <button class="px-6 py-2 border rounded transition text-[var(--primary-600)] border-[var(--primary-600)] hover:bg-[var(--primary-600)] hover:text-white">
                 View All
@@ -1700,7 +2067,7 @@
 
         </div>
     </div>
-</section>
+</section> -->
 
 <section class="bg-gray-100 py-12 px-4 rounded-3xl">
     <div class="max-w-7xl mx-auto">
@@ -1912,6 +2279,11 @@
         '#new-arrivals-prev',
         '#new-arrivals-next'
     );
+    initializeProductSlider(
+        '#top-selling-slick-slider',
+        '#top-selling-prev',
+        '#top-selling-next'
+    )
 
 });
 </script>

@@ -27,7 +27,9 @@
                 <a href="#" class="hover:text-hover-orange">Help & Support</a>
                 <span>|</span>
                 <a href="#" class="hover:text-hover-orange">Contact Us</a>
-                <span class="ml-2 font-semibold">🇲🇺 MUR⌄</span>
+                <span class="ml-2 font-semibold flex items-center gap-1">🇲🇺 MUR <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="size-6" class="w-3 h-3 mx-auto  text-primary-navy">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+                </span>
             </div>
 
         </div>
@@ -356,32 +358,45 @@
             {{-- NAVIGATION LINKS --}}
             <div class="flex flex-1 items-center justify-between gap-4 text-sm font-semibold text-white">
 
-                <a href="{{ url('/') }}" class="whitespace-nowrap hover:text-[#F36B38]">
+                <a href="{{ url('/') }}" class="whitespace-nowrap hover:text-hover-orange">
                     Home
                 </a>
 
-                <a href="#" class="whitespace-nowrap hover:text-[#F36B38]">
-                    Fashion <span>⌄</span>
+                <a href="#" class="whitespace-nowrap flex items-center gap-2 hover:text-hover-orange">
+                    Fashion <span><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-6" class="w-3 h-3 mx-auto">
+  <path strokeLinecap="round" strokeLinejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+</svg></span>
                 </a>
 
-                <a href="#" class="whitespace-nowrap hover:text-[#F36B38]">
-                    Electronics <span>⌄</span>
+                <a href="#" class="whitespace-nowrap flex items-center gap-2 hover:text-hover-orange">
+                    Electronics <span><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-6" class="w-3 h-3 mx-auto">
+  <path strokeLinecap="round" strokeLinejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+</svg></span>
                 </a>
 
-                <a href="#" class="whitespace-nowrap hover:text-[#F36B38]">
-                    Home & Living <span>⌄</span>
+                <a href="#" class="whitespace-nowrap flex items-center gap-2 hover:text-hover-orange">
+                    Home & Living <span><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-6" class="w-3 h-3 mx-auto">
+  <path strokeLinecap="round" strokeLinejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+</svg></span>
                 </a>
 
-                <a href="#" class="whitespace-nowrap hover:text-[#F36B38]">
-                    Beauty <span>⌄</span>
+                <a href="#" class="whitespace-nowrap flex items-center gap-2  hover:text-hover-orange">
+                    Beauty <span><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-6" class="w-3 h-3 mx-auto">
+  <path strokeLinecap="round" strokeLinejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+</svg></span>
                 </a>
 
-                <a href="#" class="whitespace-nowrap hover:text-[#F36B38]">
-                    Sports <span>⌄</span>
+                <a href="#" class="whitespace-nowrap flex items-center gap-2 hover:text-hover-orange">
+                    Sports <span><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-6" class="w-3 h-3 mx-auto">
+  <path strokeLinecap="round" strokeLinejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+</svg></span>
                 </a>
 
-                <a href="#" class="whitespace-nowrap hover:text-[#F36B38]">
-                    Automotive <span>⌄</span>
+                <a href="#" class="whitespace-nowrap flex items-center gap-2 hover:text-hover-orange">
+                    Automotive <span><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-6" class="w-3 h-3 mx-auto">
+  <path strokeLinecap="round" strokeLinejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+</svg>
+</span>
                 </a>
 
                 <a href="#" class="flex items-center gap-1 whitespace-nowrap font-bold text-[#F36B38]">
