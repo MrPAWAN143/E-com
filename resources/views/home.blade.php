@@ -166,6 +166,15 @@
 @section('deals of the day')
 <x-deals-of-the-day />
 @endsection
+@section('trending categories')
+<x-trending-categories />
+@endsection
+@section('featured category banners')
+<x-featured-category-banners />
+@endsection
+@section('customer reviews')
+    <x-customer-reviews />
+@endsection
 @section('trending product')
 
 <section class="bg-[#F8F9FB] py-14 lg:py-14" id="trending-products">
@@ -1934,7 +1943,7 @@
         </div>
     </div>
 </section> -->
-<section class="container mx-auto pt-12 bg-white text-center">
+<!-- <section class="container mx-auto pt-12 bg-white text-center">
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 px-4">
 
         @foreach ($categories as $category)
@@ -1951,7 +1960,7 @@
 
 
     </div>
-</section>
+</section> -->
 <!--<section class="py-12 bg-white">
     <div class="container mx-auto px-4">
         <h2 class="text-2xl sm:text-4xl font-extrabold text-center mb-10">NEW ARRIVALS</h2>
@@ -2072,12 +2081,12 @@
     </div>
 </section> -->
 
-<section class="bg-gray-100 py-12 px-4 rounded-3xl">
+<!-- <section class="bg-gray-100 py-12 px-4 rounded-3xl">
     <div class="max-w-7xl mx-auto">
         <h2 class="text-2xl sm:text-4xl font-extrabold text-center mb-10">BROWSE BY DRESS STYLE</h2>
 
         <div class="grid grid-cols-5 gap-4">
-            <!-- Casual -->
+            
             <a href="#" class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition duration-300 col-span-2">
                 <div class="relative">
                     <img src="{{asset('assets/images/products/casual.webp')}}" alt="Casual" class="w-full h-100 object-cover" />
@@ -2087,7 +2096,7 @@
                 </div>
             </a>
 
-            <!-- Formal -->
+            
             <a href="#" class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition duration-300 col-span-3">
                 <div class="relative">
                     <img src="{{asset('assets/images/products/formal.webp')}}" alt="Formal" class="w-full h-100 object-cover" />
@@ -2097,7 +2106,7 @@
                 </div>
             </a>
 
-            <!-- Party -->
+       
             <a href="#" class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition duration-300 col-span-3">
                 <div class="relative">
                     <img src="{{asset('assets/images/products/party.webp')}}" alt="Party" class="w-full h-100 object-cover" />
@@ -2107,7 +2116,7 @@
                 </div>
             </a>
 
-            <!-- Gym -->
+           
             <a href="#" class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition duration-300 col-span-2">
                 <div class="relative">
                     <img src="{{asset('assets/images/products/gym.webp')}}" alt="Gym" class="w-full h-100 object-cover" />
@@ -2118,9 +2127,9 @@
             </a>
         </div>
     </div>
-</section>
+</section> -->
 
-<section class="bg-white py-12 px-4">
+<!-- <section class="bg-white py-12 px-4">
     <div class="max-w-7xl mx-auto">
         <div class="flex justify-between items-center mb-0 px-8">
             <h2 class="text-3xl font-extrabold mb-0 text-black">OUR HAPPY CUSTOMERS</h2>
@@ -2156,7 +2165,7 @@
             @endforeach
         </div>
     </div>
-</section>
+</section> -->
 
 @endsection
 
@@ -2370,6 +2379,42 @@
             setInterval(updateCountdown, 1000);
         }
 
+    });
+</script>
+@endsection
+
+@section('customer-reviews-js')
+<script>
+    $(document).ready(function () {
+        const reviewsSlider = $('#customer-reviews-slider');
+
+        if (reviewsSlider.length && !reviewsSlider.hasClass('slick-initialized')) {
+            reviewsSlider.slick({
+                slidesToShow: 3,
+                slidesToScroll: 1,
+                infinite: true,
+                speed: 600,
+                arrows: true,
+                dots: false,
+                autoplay: false,
+                prevArrow: $('#reviews-prev'),
+                nextArrow: $('#reviews-next'),
+                responsive: [
+                    {
+                        breakpoint: 1024,
+                        settings: {
+                            slidesToShow: 2
+                        }
+                    },
+                    {
+                        breakpoint: 640,
+                        settings: {
+                            slidesToShow: 1
+                        }
+                    }
+                ]
+            });
+        }
     });
 </script>
 @endsection
