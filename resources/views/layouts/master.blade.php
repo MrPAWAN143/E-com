@@ -23,13 +23,15 @@
     @yield('trust benifit section')
     @yield('category shortcuts')
     @yield('deals of the day')
-    @yield('trending product')
-    @yield('shop by categories')
+    @yield('trending categories')
+    @yield('featured category banners')
+    @yield('customer reviews')
+    <!-- @yield('trending product') -->
+    <!-- @yield('shop by categories') -->
     @yield('ad banner')
-    @yield('feature product')
-    @yield('New Arrivals')
-    @yield('top selling')
-    @yield('content')
+    <!-- @yield('feature product') -->
+    <!-- @yield('New Arrivals') -->
+    <!-- @yield('top selling') -->
     @yield('userDashboard')
 
     <footer class="bg-[#14243A] px-5">
@@ -40,6 +42,7 @@
     <script src="{{ asset('assets/js/global.js') }}"></script>
     @yield('trending-slider-js')
     @yield('deals-slider-js')
+    @yield('customer-reviews-js')
     @yield('javascript')
     <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
     <script>
