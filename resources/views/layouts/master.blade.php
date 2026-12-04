@@ -33,7 +33,7 @@
     <!-- @yield('New Arrivals') -->
     <!-- @yield('top selling') -->
     @yield('userDashboard')
-
+    @yield('about-page')
     <footer class="bg-[#14243A] px-5">
         @include('layouts.footer')
     </footer>

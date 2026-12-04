@@ -8,9 +8,6 @@
 <!-- @section('homepage') -->
 @section('about-page')
 
-<h1 class="bg-red">About Us</h1>
-
-
 <!-- ================= ABOUT HERO ================= -->
 <section class="relative overflow-hidden bg-[#14243A]">
 
@@ -28,7 +25,7 @@
 
             <span class="inline-flex items-center gap-2 text-[#F36B38] uppercase tracking-[3px] text-sm font-semibold mb-5">
                 <span class="w-8 h-[2px] bg-[#F36B38]"></span>
-                About KLICK-IND
+                About ZIL CONNEXION 
             </span>
 
             <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight">
@@ -108,7 +105,7 @@
                 </h2>
 
                 <p class="text-gray-600 leading-8 mt-6">
-                    At KLICK-IND, we believe sourcing automotive parts should
+                    At ZIL CONNEXION, we believe sourcing automotive parts should
                     be straightforward, convenient and reliable. We aim to bring
                     quality components and automotive essentials together in
                     one place to help customers find what they need.
@@ -143,7 +140,7 @@
         <div class="text-center max-w-2xl mx-auto mb-14">
 
             <span class="text-[#F36B38] uppercase tracking-[3px] text-sm font-semibold">
-                Why KLICK-IND
+                Why ZIL CONNEXION
             </span>
 
             <h2 class="text-3xl sm:text-4xl font-bold text-[#14243A] mt-4">
