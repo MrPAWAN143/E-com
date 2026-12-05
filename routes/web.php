@@ -25,6 +25,10 @@ Route::get('/about', function () {
     return view('about');
 })->name('about');
 
+Route::get('/product-detail', function(){
+    return view('product-detail');
+})->name('product-detail');
+
 // Route::get('/dashboard', function () {
 //     return view('admin/dashboard');
 // })->middleware(['auth', 'verified'])->name('dashboard');

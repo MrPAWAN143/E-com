@@ -6,7 +6,7 @@
 @endsection
 
 <!-- @section('homepage') -->
-@section('about-page')
+@section('content')
 
 <!-- ================= ABOUT HERO ================= -->
 <section class="relative overflow-hidden bg-[#14243A]">
