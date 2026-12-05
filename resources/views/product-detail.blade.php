@@ -76,42 +76,46 @@
 
             {{-- Product Gallery --}}
             <div>
-                <div class="bg-white rounded-2xl border border-gray-100 p-4 sm:p-6 relative">
+    <div class="bg-white rounded-2xl border border-gray-100 p-4 sm:p-6 relative">
 
-                    <span class="absolute top-5 left-5 z-10 bg-[#F36B38] text-white text-xs font-bold px-3 py-1.5 rounded-full">
-                        24% OFF
-                    </span>
+        <span class="absolute top-5 left-5 z-20 bg-[#F36B38] text-white text-xs font-bold px-3 py-1.5 rounded-full">
+            24% OFF
+        </span>
 
-                    <button type="button"
-                        class="absolute top-5 right-5 z-10 w-10 h-10 rounded-full bg-white shadow-md text-gray-500 hover:text-red-500 transition">
-                        <i class="fa-regular fa-heart"></i>
-                    </button>
+        <button type="button"
+            class="absolute top-5 right-5 z-20 w-10 h-10 rounded-full bg-white shadow-md text-gray-500 hover:text-red-500 transition">
+            <i class="fa-regular fa-heart"></i>
+        </button>
 
-                    <div class="h-[300px] sm:h-[420px] flex items-center justify-center overflow-hidden">
-                        <img
-                            id="main-product-image"
-                            src="{{ asset($images[0]) }}"
-                            alt="{{ $product['name'] }}"
-                            class="w-full h-full object-contain"
-                        >
+        {{-- Main Product Slider --}}
+        <div class="product-main-slider">
+            @foreach($images as $index => $image)
+                <div class="product-main-slide">
+                    <div class="product-zoom-container">
+                        <img src="{{ asset($image) }}"
+                            alt="{{ $product['name'] }} - Image {{ $index + 1 }}"
+                            class="product-zoom-image">
                     </div>
                 </div>
+            @endforeach
+        </div>
+    </div>
 
-                {{-- Thumbnail Images --}}
-                <div class="grid grid-cols-4 gap-3 mt-4">
-                    @foreach($images as $index => $image)
-                        <button type="button"
-                            class="product-thumbnail bg-white border-2 {{ $index === 0 ? 'border-[#F36B38]' : 'border-gray-100' }} rounded-xl p-2 h-24 hover:border-[#F36B38] transition"
-                            data-image="{{ asset($image) }}"
-                            aria-label="View product image {{ $index + 1 }}">
+    {{-- Thumbnail Slider --}}
+    <div class="product-thumbnail-slider mt-4">
+        @foreach($images as $index => $image)
+            <div class="px-1.5">
+                <button type="button"
+                    class="product-thumbnail bg-white border-2 border-gray-100 rounded-xl p-2 h-24 w-full hover:border-[#F36B38] transition">
 
-                            <img src="{{ asset($image) }}"
-                                alt="Product image {{ $index + 1 }}"
-                                class="w-full h-full object-contain">
-                        </button>
-                    @endforeach
-                </div>
+                    <img src="{{ asset($image) }}"
+                        alt="Product thumbnail {{ $index + 1 }}"
+                        class="w-full h-full object-contain">
+                </button>
             </div>
+        @endforeach
+    </div>
+</div>
 
             {{-- Product Information --}}
             <div class="bg-white rounded-2xl border border-gray-100 p-5 sm:p-7 lg:p-8">
@@ -369,41 +373,54 @@
     </section>
 
     {{-- Related Products --}}
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
 
-        <div class="flex items-end justify-between gap-4 mb-6">
-            <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-[#F36B38]">
-                    You May Also Like
-                </span>
+    <div class="flex items-end justify-between gap-4 mb-6">
+        <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#F36B38]">
+                You May Also Like
+            </span>
 
-                <h2 class="text-2xl font-bold text-[#14243A] mt-2">
-                    Related Products
-                </h2>
-            </div>
-
-            <a href="#" class="text-sm font-bold text-[#F36B38] hover:text-[#14243A]">
-                View All <i class="fa-solid fa-arrow-right ml-1"></i>
-            </a>
+            <h2 class="text-2xl font-bold text-[#14243A] mt-2">
+                Related Products
+            </h2>
         </div>
 
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="flex gap-2">
+            <button type="button" id="related-prev"
+                class="w-9 h-9 rounded-full border border-gray-300 bg-white text-[#14243A] hover:bg-[#F36B38] hover:text-white hover:border-[#F36B38] transition">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
 
-            @foreach($relatedProducts as $related)
-                <div class="bg-white rounded-xl border border-gray-100 overflow-hidden hover:shadow-lg transition duration-300 group">
+            <button type="button" id="related-next"
+                class="w-9 h-9 rounded-full border border-gray-300 bg-white text-[#14243A] hover:bg-[#F36B38] hover:text-white hover:border-[#F36B38] transition">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
 
-                    <div class="relative bg-[#F8F9FB] h-40 sm:h-52 p-4">
+    <div id="related-products-slider" class="related-products-slider">
+
+        @foreach($relatedProducts as $related)
+            <div class="px-2 h-full">
+
+                <div class="bg-white rounded-xl border border-gray-100 overflow-hidden hover:shadow-lg transition duration-300 group h-full">
+
+                    <div class="relative bg-[#F8F9FB] h-40 sm:h-52 p-4 overflow-hidden">
+
                         <img src="{{ asset($related['image']) }}"
                             alt="{{ $related['name'] }}"
-                            class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            class="w-full h-full object-contain group-hover:scale-110 transition duration-500">
 
                         <button type="button"
                             class="absolute top-3 right-3 w-8 h-8 bg-white rounded-full shadow-sm text-gray-400 hover:text-red-500">
                             <i class="fa-regular fa-heart"></i>
                         </button>
+
                     </div>
 
                     <div class="p-4">
+
                         <h3 class="text-sm font-bold text-[#14243A] leading-5 min-h-10">
                             {{ $related['name'] }}
                         </h3>
@@ -423,12 +440,14 @@
                             <i class="fa-solid fa-cart-plus mr-1"></i>
                             Add to Cart
                         </button>
+
                     </div>
                 </div>
-            @endforeach
+            </div>
+        @endforeach
 
-        </div>
-    </section>
+    </div>
+</section>
 
 </div>
 
@@ -438,22 +457,109 @@
 <script>
     $(document).ready(function () {
 
-        // Product image gallery
-        $('.product-thumbnail').on('click', function () {
-            const image = $(this).data('image');
-
-            $('#main-product-image').attr('src', image);
-
-            $('.product-thumbnail')
-                .removeClass('border-[#F36B38]')
-                .addClass('border-gray-100');
-
-            $(this)
-                .removeClass('border-gray-100')
-                .addClass('border-[#F36B38]');
+        // 1. Main Product Gallery Slider
+        $('.product-main-slider').slick({
+            slidesToShow: 1,
+            slidesToScroll: 1,
+            arrows: false,
+            dots: false,
+            infinite: false,
+            fade: true,
+            speed: 400,
+            asNavFor: '.product-thumbnail-slider'
         });
 
-        // Quantity selector
+        // 2. Thumbnail Navigation Slider
+        $('.product-thumbnail-slider').slick({
+            slidesToShow: 3,
+            slidesToScroll: 1,
+            asNavFor: '.product-main-slider',
+            focusOnSelect: true,
+            arrows: false,
+            dots: false,
+            infinite: true,
+            responsive: [
+                {
+                    breakpoint: 480,
+                    settings: {
+                        slidesToShow: 4
+                    }
+                }
+            ]
+        });
+
+        // 3. Related Products Slider
+        const relatedSlider = $('#related-products-slider');
+
+        if (relatedSlider.length && !relatedSlider.hasClass('slick-initialized')) {
+            relatedSlider.slick({
+                slidesToShow: 4,
+                slidesToScroll: 1,
+                infinite: true,
+                speed: 500,
+                arrows: true,
+                dots: false,
+                autoplay: false,
+                prevArrow: $('#related-prev'),
+                nextArrow: $('#related-next'),
+                responsive: [
+                    {
+                        breakpoint: 1024,
+                        settings: {
+                            slidesToShow: 3
+                        }
+                    },
+                    {
+                        breakpoint: 768,
+                        settings: {
+                            slidesToShow: 2
+                        }
+                    },
+                    {
+                        breakpoint: 480,
+                        settings: {
+                            slidesToShow: 2
+                        }
+                    }
+                ]
+            });
+        }
+
+        // 4. Product Image Hover Zoom
+        function enableProductZoom() {
+
+            $('.product-zoom-container').off('.productZoom');
+
+            $('.product-zoom-container').on('mouseenter.productZoom', function () {
+                $(this).find('.product-zoom-image').addClass('zoom-active');
+            });
+
+            $('.product-zoom-container').on('mousemove.productZoom', function (event) {
+                const container = $(this);
+                const image = container.find('.product-zoom-image')[0];
+
+                const offset = container.offset();
+                const x = ((event.pageX - offset.left) / container.outerWidth()) * 100;
+                const y = ((event.pageY - offset.top) / container.outerHeight()) * 100;
+
+                image.style.transformOrigin = `${x}% ${y}%`;
+            });
+
+            $('.product-zoom-container').on('mouseleave.productZoom', function () {
+                const image = $(this).find('.product-zoom-image');
+
+                image.removeClass('zoom-active');
+                image.css('transform-origin', 'center center');
+            });
+        }
+
+        enableProductZoom();
+
+        $('.product-main-slider').on('afterChange', function () {
+            enableProductZoom();
+        });
+
+        // 5. Quantity Selector
         $('#quantity-plus').on('click', function () {
             let quantity = parseInt($('#product-quantity').val()) || 1;
             $('#product-quantity').val(quantity + 1);
@@ -469,15 +575,10 @@
 
         $('#product-quantity').on('change', function () {
             let quantity = parseInt($(this).val()) || 1;
-
-            if (quantity < 1) {
-                quantity = 1;
-            }
-
-            $(this).val(quantity);
+            $(this).val(Math.max(1, quantity));
         });
 
-        // Product information tabs
+        // 6. Product Information Tabs
         $('.product-tab').on('click', function () {
             const tab = $(this).data('tab');
 
