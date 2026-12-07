@@ -21,19 +21,10 @@
 
     @yield('banner')
     @yield('trust benifit section')
-    @yield('category shortcuts')
-    @yield('deals of the day')
-    @yield('trending categories')
+    @yield('content')
     @yield('featured category banners')
-    @yield('customer reviews')
-    <!-- @yield('trending product') -->
-    <!-- @yield('shop by categories') -->
     @yield('ad banner')
-    <!-- @yield('feature product') -->
-    <!-- @yield('New Arrivals') -->
-    <!-- @yield('top selling') -->
     @yield('userDashboard')
-
     <footer class="bg-[#14243A] px-5">
         @include('layouts.footer')
     </footer>
