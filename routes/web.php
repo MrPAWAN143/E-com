@@ -10,6 +10,7 @@ use App\Http\Controllers\HomePageUserController;
 use App\Http\Controllers\UserDashboardController;
 use App\Http\Controllers\Product\ProductController;
 use App\Http\Controllers\Product\CategoryController;
+use App\Http\Controllers\CartController;
 
 Route::get('/', [HomePageUserController::class, 'getUserDetails'])->name('home');
 
@@ -17,9 +18,9 @@ Route::get('/product', function () {
     return view('product');
 })->name('product');
 
-Route::get('/cart', function () {
-    return view('cart');
-})->name('cart');
+// Route::get('/cart', function () {
+//     return view('cart');
+// })->name('cart');
 
 Route::get('/about', function () {
     return view('about');
@@ -32,6 +33,12 @@ Route::get('/product-detail/{id}', function ($id) {
     return view('product-detail', compact('id'));
 
 })->name('product-detail');
+
+Route::get('/cart', [CartController::class, 'index'])
+    ->name('cart.index');
+
+Route::post('/cart/add', [CartController::class, 'add'])
+    ->name('cart.add');   
 
 // Route::get('/dashboard', function () {
 //     return view('admin/dashboard');

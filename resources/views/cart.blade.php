@@ -1,7 +1,7 @@
 @extends('layouts.master')
 @section('title', 'add to cart')
 @section('content')
-<section class="bg-white py-8 antialiased dark:bg-gray-900 md:py-16">
+<!-- <section class="bg-white py-8 antialiased dark:bg-gray-900 md:py-16">
   <div class="mx-auto max-w-screen-xl px-4 2xl:px-0">
     <h2 class="text-xl font-semibold text-gray-900 dark:text-white sm:text-2xl">Shopping Cart</h2>
 
@@ -414,8 +414,218 @@
       </div>
     </div>
   </div>
+</section> -->
+
+@extends('layouts.master')
+
+@section('title', 'Shopping Cart')
+
+@section('content')
+
+<section class="bg-[#F8F9FB] py-8 md:py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+
+        {{-- Page Heading --}}
+        <div class="mb-8">
+            <h1 class="text-2xl md:text-3xl font-bold text-[#14243A]">
+                Shopping Cart
+            </h1>
+            <p class="text-gray-500 mt-2">
+                Review your selected products before checkout.
+            </p>
+        </div>
+
+        {{-- Success Message --}}
+        @if(session('success'))
+            <div class="bg-green-50 text-green-700 border border-green-200 rounded-lg p-4 mb-6">
+                {{ session('success') }}
+            </div>
+        @endif
+
+        @if(count($cart) > 0)
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+                {{-- Cart Products --}}
+                <div class="lg:col-span-2 space-y-5">
+
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-lg font-bold text-[#14243A]">
+                                Cart Items
+                            </h2>
+
+                            <span class="text-sm text-gray-500">
+                                {{ count($cart) }} Products
+                            </span>
+                        </div>
+                    </div>
+
+                    @foreach($cart as $id => $item)
+
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4 sm:p-5">
+
+                            <div class="flex flex-col sm:flex-row gap-5">
+
+                                {{-- Product Image --}}
+                                <div class="w-full sm:w-32 h-32 bg-gray-50 rounded-lg flex-shrink-0 overflow-hidden">
+                                    <img
+                                        src="{{ \Illuminate\Support\Str::startsWith($item['image'], ['http://', 'https://']) ? $item['image'] : asset($item['image']) }}"
+                                        alt="{{ $item['name'] }}"
+                                        class="w-full h-full object-contain p-2">
+                                </div>
+
+                                {{-- Product Details --}}
+                                <div class="flex-1">
+
+                                    <div class="flex flex-wrap justify-between gap-3">
+
+                                        <div>
+                                            <h3 class="text-base md:text-lg font-semibold text-[#14243A]">
+                                                {{ $item['name'] }}
+                                            </h3>
+
+                                            <p class="text-sm text-gray-500 mt-1">
+                                                Product ID: {{ $item['id'] }}
+                                            </p>
+                                        </div>
+
+                                        <p class="text-lg font-bold text-[#F36B38]">
+                                            ₹{{ number_format($item['price'], 2) }}
+                                        </p>
+
+                                    </div>
+
+                                    <div class="flex flex-wrap items-center justify-between gap-4 mt-6">
+
+                                        {{-- Quantity Display --}}
+                                        <div>
+                                            <span class="text-sm text-gray-500">
+                                                Quantity:
+                                            </span>
+
+                                            <span class="ml-2 font-semibold text-[#14243A]">
+                                                {{ $item['quantity'] }}
+                                            </span>
+                                        </div>
+
+                                        {{-- Item Total --}}
+                                        <div class="text-right">
+                                            <p class="text-xs text-gray-500">
+                                                Item Total
+                                            </p>
+
+                                            <p class="text-lg font-bold text-[#14243A]">
+                                                ₹{{ number_format($item['price'] * $item['quantity'], 2) }}
+                                            </p>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                    @endforeach
+
+                    {{-- Continue Shopping --}}
+                    <div>
+                        <a href="{{ route('product') }}"
+                           class="inline-flex items-center gap-2 text-[#F36B38] font-semibold hover:underline">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            Continue Shopping
+                        </a>
+                    </div>
+
+                </div>
+
+                {{-- Order Summary --}}
+                <div class="lg:col-span-1">
+
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 md:p-6 sticky top-24">
+
+                        <h2 class="text-xl font-bold text-[#14243A] mb-6">
+                            Order Summary
+                        </h2>
+
+                        <div class="space-y-4">
+
+                            <div class="flex justify-between text-gray-600">
+                                <span>Subtotal</span>
+                                <span class="font-semibold text-[#14243A]">
+                                    ₹{{ number_format($subtotal, 2) }}
+                                </span>
+                            </div>
+
+                            <div class="flex justify-between text-gray-600">
+                                <span>Shipping</span>
+                                <span class="text-green-600 font-medium">
+                                    Calculated at checkout
+                                </span>
+                            </div>
+
+                            <div class="border-t border-gray-200 pt-4 flex justify-between">
+                                <span class="font-bold text-[#14243A] text-lg">
+                                    Total
+                                </span>
+
+                                <span class="font-bold text-[#F36B38] text-xl">
+                                    ₹{{ number_format($subtotal, 2) }}
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <div class="mt-7">
+                            <p class="text-xs text-gray-500 text-center">
+                                Shipping charges and final payment will be calculated at checkout.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        @else
+
+            {{-- Empty Cart --}}
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 py-16 px-5 text-center">
+
+                <div class="w-20 h-20 rounded-full bg-orange-50 flex items-center justify-center mx-auto mb-5">
+                    <i class="fa-solid fa-cart-shopping text-3xl text-[#F36B38]"></i>
+                </div>
+
+                <h2 class="text-2xl font-bold text-[#14243A]">
+                    Your Cart is Empty
+                </h2>
+
+                <p class="text-gray-500 mt-3 max-w-md mx-auto">
+                    You haven't added any products to your cart yet.
+                    Explore our collection and find something you love.
+                </p>
+
+                <a href="{{ route('product') }}"
+                   class="inline-flex items-center gap-2 mt-7 bg-[#F36B38] hover:bg-[#e55b2b] text-white font-semibold px-7 py-3 rounded-lg transition">
+                    Start Shopping
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        @endif
+
+    </div>
 </section>
+
 @endsection
+
+
+@endsection
+
+
 @section('javascript')
 <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
 @endsection
