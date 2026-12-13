@@ -6,7 +6,6 @@ use Illuminate\Http\Request;
 
 class CartController extends Controller
 {
-    // Display Cart Page
     public function index()
     {
         $cart = session()->get('cart', []);
@@ -15,10 +14,26 @@ class CartController extends Controller
             return $item['price'] * $item['quantity'];
         });
 
-        return view('cart', compact('cart', 'subtotal'));
+        $couponCode = session()->get('coupon_code');
+        $discount = 0;
+
+        if ($couponCode === 'SAVE10') {
+            $discount = $subtotal * 0.10;
+        } elseif ($couponCode === 'WELCOME100') {
+            $discount = min(100, $subtotal);
+        }
+
+        $total = max(0, $subtotal - $discount);
+
+        return view('cart', compact(
+            'cart',
+            'subtotal',
+            'discount',
+            'total',
+            'couponCode'
+        ));
     }
 
-    // Add Product to Cart
     public function add(Request $request)
     {
         $validated = $request->validate([
@@ -30,11 +45,11 @@ class CartController extends Controller
         ]);
 
         $cart = session()->get('cart', []);
-
         $id = (string) $validated['id'];
 
         if (isset($cart[$id])) {
             $cart[$id]['quantity'] += $validated['quantity'];
+            $cart[$id]['quantity'] = min(99, $cart[$id]['quantity']);
         } else {
             $cart[$id] = $validated;
         }
@@ -44,4 +59,96 @@ class CartController extends Controller
         return redirect()->route('cart.index')
             ->with('success', 'Product added to your cart!');
     }
+
+    public function updateQuantity(Request $request, $id)
+    {
+        $request->validate([
+            'action' => 'required|in:increase,decrease',
+        ]);
+
+        $cart = session()->get('cart', []);
+        $id = (string) $id;
+
+        if (!isset($cart[$id])) {
+            return redirect()->route('cart.index')
+                ->with('error', 'Product not found in cart.');
+        }
+
+        if ($request->action === 'increase' && $cart[$id]['quantity'] < 99) {
+            $cart[$id]['quantity']++;
+        }
+
+        if ($request->action === 'decrease') {
+            $cart[$id]['quantity']--;
+
+            if ($cart[$id]['quantity'] < 1) {
+                unset($cart[$id]);
+            }
+        }
+
+        session()->put('cart', $cart);
+
+        return redirect()->route('cart.index');
+    }
+
+    public function applyCoupon(Request $request)
+    {
+        $request->validate([
+            'coupon_code' => 'required|string|max:50',
+        ]);
+
+        $code = strtoupper(trim($request->coupon_code));
+
+        $validCoupons = ['SAVE10', 'WELCOME100'];
+
+        if (!in_array($code, $validCoupons)) {
+            return redirect()->route('cart.index')
+                ->with('coupon_error', 'Invalid coupon code.');
+        }
+
+        if (empty(session()->get('cart', []))) {
+            return redirect()->route('cart.index')
+                ->with('coupon_error', 'Add a product before applying a coupon.');
+        }
+
+        session()->put('coupon_code', $code);
+
+        return redirect()->route('cart.index')
+            ->with('success', 'Coupon applied successfully!');
+    }
+
+    public function removeCoupon()
+    {
+        session()->forget('coupon_code');
+
+        return redirect()->route('cart.index')
+            ->with('success', 'Coupon removed.');
+    }
+
+    // Remove Individual Product
+public function remove($id)
+{
+    $cart = session()->get('cart', []);
+
+    unset($cart[(string) $id]);
+
+    session()->put('cart', $cart);
+
+    if (empty($cart)) {
+        session()->forget('coupon_code');
+    }
+
+    return redirect()->route('cart.index')
+        ->with('success', 'Product removed from cart.');
+}
+
+
+// Clear Entire Cart
+public function clear()
+{
+    session()->forget(['cart', 'coupon_code']);
+
+    return redirect()->route('cart.index')
+        ->with('success', 'Your cart has been cleared.');
+}
 }

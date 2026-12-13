@@ -11,6 +11,8 @@ use App\Http\Controllers\UserDashboardController;
 use App\Http\Controllers\Product\ProductController;
 use App\Http\Controllers\Product\CategoryController;
 use App\Http\Controllers\CartController;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 Route::get('/', [HomePageUserController::class, 'getUserDetails'])->name('home');
 
@@ -33,13 +35,130 @@ Route::get('/product-detail/{id}', function ($id) {
     return view('product-detail', compact('id'));
 
 })->name('product-detail');
-
+//cart routes
 Route::get('/cart', [CartController::class, 'index'])
     ->name('cart.index');
 
 Route::post('/cart/add', [CartController::class, 'add'])
-    ->name('cart.add');   
+    ->name('cart.add');  
 
+Route::post('/cart/update/{id}', [CartController::class, 'updateQuantity'])
+    ->name('cart.update');
+
+Route::post('/cart/apply-coupon', [CartController::class, 'applyCoupon'])
+    ->name('cart.coupon');
+
+Route::post('/cart/remove-coupon', [CartController::class, 'removeCoupon'])
+    ->name('cart.coupon.remove');
+
+Route::post('/cart/remove/{id}', [CartController::class, 'remove'])
+    ->name('cart.remove');
+
+Route::post('/cart/clear', [CartController::class, 'clear'])
+    ->name('cart.clear'); 
+    
+// Checkout page
+Route::get('/checkout', function () {
+
+    $cart = session()->get('cart', []);
+
+    if (empty($cart)) {
+        return redirect()->route('cart.index')
+            ->with('error', 'Your cart is empty.');
+    }
+
+    $subtotal = collect($cart)->sum(function ($item) {
+        return $item['price'] * $item['quantity'];
+    });
+
+    $couponCode = session()->get('coupon_code');
+    $discount = 0;
+
+    if ($couponCode === 'SAVE10') {
+        $discount = $subtotal * 0.10;
+    } elseif ($couponCode === 'WELCOME100') {
+        $discount = min(100, $subtotal);
+    }
+
+    $total = $subtotal - $discount;
+
+    return view('checkout', compact(
+        'cart',
+        'subtotal',
+        'discount',
+        'total',
+        'couponCode'
+    ));
+
+})->name('checkout.index');
+
+
+// Place order
+Route::post('/checkout/place-order', function (Request $request) {
+
+    $cart = session()->get('cart', []);
+
+    if (empty($cart)) {
+        return redirect()->route('cart.index')
+            ->with('error', 'Your cart is empty.');
+    }
+
+    $validated = $request->validate([
+        'name'           => 'required|string|max:100',
+        'email'          => 'required|email|max:150',
+        'phone'          => 'required|string|max:20',
+        'address'        => 'required|string|max:500',
+        'city'           => 'required|string|max:100',
+        'postal_code'    => 'required|string|max:20',
+        'payment_method' => 'required|in:cod,bank_transfer',
+        'order_notes'    => 'nullable|string|max:1000',
+    ]);
+
+    $subtotal = collect($cart)->sum(function ($item) {
+        return $item['price'] * $item['quantity'];
+    });
+
+    $couponCode = session()->get('coupon_code');
+    $discount = 0;
+
+    if ($couponCode === 'SAVE10') {
+        $discount = $subtotal * 0.10;
+    } elseif ($couponCode === 'WELCOME100') {
+        $discount = min(100, $subtotal);
+    }
+
+    $order = [
+        'order_number' => 'ZIL-' . Str::upper(Str::random(8)),
+        'customer'     => $validated,
+        'items'        => $cart,
+        'subtotal'     => $subtotal,
+        'discount'     => $discount,
+        'total'        => $subtotal - $discount,
+        'coupon'       => $couponCode,
+        'status'       => 'Pending',
+        'created_at'   => now()->toDateTimeString(),
+    ];
+
+    session()->put('last_order', $order);
+    session()->forget(['cart', 'coupon_code']);
+
+    return redirect()->route('checkout.success');
+
+})->name('checkout.place');
+
+
+// Order confirmation
+Route::get('/order-success', function () {
+
+    $order = session()->get('last_order');
+
+    if (!$order) {
+        return redirect()->route('home');
+    }
+
+    return view('order-success', compact('order'));
+
+})->name('checkout.success');    
 // Route::get('/dashboard', function () {
 //     return view('admin/dashboard');
 // })->middleware(['auth', 'verified'])->name('dashboard');
