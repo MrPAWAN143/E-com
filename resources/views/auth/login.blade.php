@@ -1,106 +1,302 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <title>Login | ZIL Connexion</title>
+
+    <meta name="color-scheme" content="light">
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    <style>
+        :root {
+            color-scheme: light;
+        }
+
+        body {
+            background: #F8F9FB;
+            color: #14243A;
+        }
+
+        .auth-card {
+            box-shadow: 0 20px 60px rgba(20, 36, 58, 0.08);
+        }
+
+        .auth-input:focus {
+            border-color: #F36B38;
+            box-shadow: 0 0 0 3px rgba(243, 107, 56, 0.12);
+            outline: none;
+        }
+
+        .auth-btn {
+            transition: all .3s ease;
+        }
+
+        .auth-btn:hover {
+            background: #DF5728;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(243, 107, 56, 0.22);
+        }
+
+        .brand-pattern {
+            background:
+                radial-gradient(circle at 90% 10%, rgba(243,107,56,.16), transparent 28%),
+                radial-gradient(circle at 10% 90%, rgba(243,107,56,.10), transparent 30%),
+                #14243A;
+        }
+    </style>
 </head>
 
-<body>
-    <section class="bg-gray-50 dark:bg-gray-900">
-        <div class="flex flex-col items-center justify-center px-6 py-4 mx-auto md:h-screen lg:py-0">
-            <a href="#" class="flex items-center mb-2 font-semibold text-gray-900 dark:text-white">
-                <img class="w-50 h-auto mr-2" src="{{asset('assets/logo/zil_connection_logo.webp')}}" alt="logo">
+<body class="min-h-screen">
 
-            </a>
-            <div class="w-full bg-white rounded-lg shadow dark:border md:mt-0 sm:max-w-md xl:p-0 dark:bg-gray-800 dark:border-gray-700">
-                <div class="p-6 space-y-4 md:space-y-6 sm:p-8">
-                    <h1 class="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl dark:text-white">
+    <main class="min-h-screen flex items-center justify-center px-4 py-10 lg:px-8">
+
+        <div class="w-full max-w-6xl grid lg:grid-cols-2 bg-white rounded-3xl overflow-hidden auth-card">
+
+            <!-- LEFT: LOGIN FORM -->
+            <div class="px-6 py-10 sm:px-12 lg:px-14 lg:py-14">
+
+                <!-- Logo -->
+                <a href="{{ url('/') }}" class="inline-block mb-10">
+                    <img
+                        src="{{ asset('assets/logo/zil_connection_logo.webp') }}"
+                        alt="ZIL Connexion"
+                        class="w-48 h-auto"
+                    >
+                </a>
+
+                <div class="mb-8">
+                    <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#F36B38] mb-3">
+                        <span class="w-7 h-[2px] bg-[#F36B38]"></span>
+                        Welcome Back
+                    </span>
+
+                    <h1 class="text-3xl sm:text-4xl font-bold text-[#14243A] tracking-tight">
                         Sign in to your account
                     </h1>
-                    <p class="msg"></p>
-                    <form class="space-y-4 md:space-y-6 loginAction">
 
-                        <div>
-                            <label for="email" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Your email</label>
-                            <input type="email" name="email" id="email" class="bg-gray-50 border border-gray-300 text-gray-900 rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="name@company.com" required="">
-                        </div>
-                        <div>
-                            <label for="password" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Password</label>
-                            <input type="password" name="password" id="password" placeholder="••••••••" class="bg-gray-50 border border-gray-300 text-gray-900 rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" required="">
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <!-- <div class="flex items-start">
-                          <div class="flex items-center h-5">
-                            <input id="remember" aria-describedby="remember" type="checkbox" class="w-4 h-4 border border-gray-300 rounded bg-gray-50 focus:ring-3 focus:ring-primary-300 dark:bg-gray-700 dark:border-gray-600 dark:focus:ring-primary-600 dark:ring-offset-gray-800" required="">
-                          </div>
-                          <div class="ml-3 text-sm">
-                            <label for="remember" class="text-gray-500 dark:text-gray-300">Remember me</label>
-                          </div>
-                      </div> -->
-                            <a href="#" class="text-sm font-medium text-white hover:underline">Forgot password?</a>
-                        </div>
-                        <button type="submit" class="submitBtn focus:outline-none block w-full text-white bg-green-700 hover:bg-green-800 focus:ring-4 focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800">Sign In</button>
-                        <p class="text-sm font-light text-gray-100 dark:text-gray-100">
-                            Don’t have an account yet? <a href="{{route('register')}}" class="font-medium text-primary-600 hover:underline dark:text-primary-500">Sign up</a>
-                        </p>
-                    </form>
+                    <p class="text-gray-500 text-sm mt-3 leading-6">
+                        Access your account to manage your orders, explore products and enjoy a seamless shopping experience.
+                    </p>
                 </div>
+
+                <!-- Status -->
+                @if (session('status'))
+                    <div class="bg-green-50 border border-green-200 text-green-700 rounded-xl px-4 py-3 mb-5 text-sm">
+                        {{ session('status') }}
+                    </div>
+                @endif
+
+                <!-- Errors -->
+                @if ($errors->any())
+                    <div class="bg-red-50 border border-red-200 text-red-700 rounded-xl px-4 py-3 mb-5 text-sm">
+                        <ul class="list-disc pl-5 space-y-1">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                <!-- Form -->
+                <form method="POST" action="{{ route('login') }}" class="space-y-5">
+                    @csrf
+
+                    <!-- Email -->
+                    <div>
+                        <label for="email" class="block text-sm font-semibold text-[#14243A] mb-2">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            name="email"
+                            id="email"
+                            value="{{ old('email') }}"
+                            placeholder="Enter your email address"
+                            autocomplete="username"
+                            required
+                            autofocus
+                            class="auth-input w-full bg-[#F8F9FB] border border-gray-200 rounded-xl px-4 py-3.5 text-sm text-[#14243A] placeholder:text-gray-400 transition"
+                        >
+                       
+                    </div>
+
+                    <!-- Password -->
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <label for="password" class="text-sm font-semibold text-[#14243A]">
+                                Password
+                            </label>
+
+                            <a
+                                href="{{ route('password.request') }}"
+                                class="text-xs font-semibold text-[#F36B38] hover:text-[#DF5728]"
+                            >
+                                Forgot Password?
+                            </a>
+                        </div>
+
+                        <div class="relative">
+                            <input
+                                type="password"
+                                name="password"
+                                id="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                                class="auth-input w-full bg-[#F8F9FB] border border-gray-200 rounded-xl px-4 py-3.5 pr-16 text-sm text-[#14243A] placeholder:text-gray-400 transition"
+                            >
+
+                            <button
+                                type="button"
+                                id="togglePassword"
+                                class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-gray-500 hover:text-[#F36B38]"
+                            >
+                                Show
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Remember -->
+                    <div class="flex items-center justify-between pt-1">
+                        <label for="remember" class="flex items-center gap-2 cursor-pointer">
+                            <input
+                                type="checkbox"
+                                name="remember"
+                                id="remember"
+                                class="w-4 h-4 rounded border-gray-300 text-[#F36B38] focus:ring-[#F36B38]"
+                            >
+
+                            <span class="text-sm text-gray-600">
+                                Remember me
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Submit -->
+                    <button
+                        type="submit"
+                        class="auth-btn w-full bg-[#F36B38] text-white font-bold rounded-xl py-4 text-sm shadow-md shadow-orange-100"
+                    >
+                        Sign In
+                        <span class="ml-2">→</span>
+                    </button>
+                </form>
+
+                <!-- Register -->
+                <div class="mt-8 pt-6 border-t border-gray-100 text-center">
+                    <p class="text-sm text-gray-500">
+                        Don't have an account?
+
+                        <a
+                            href="{{ route('register') }}"
+                            class="font-bold text-[#F36B38] hover:text-[#DF5728]"
+                        >
+                            Create an Account
+                        </a>
+                    </p>
+                </div>
+
+                <div class="text-center mt-6">
+                    <a href="{{ url('/') }}" class="text-xs font-medium text-gray-400 hover:text-[#14243A]">
+                        ← Back to Homepage
+                    </a>
+                </div>
+
             </div>
+
+            <!-- RIGHT: BRAND PANEL -->
+            <div class="hidden lg:flex brand-pattern relative flex-col justify-between p-12 xl:p-16 text-white overflow-hidden">
+
+                <div class="relative z-10">
+                    <span class="inline-block bg-white/10 border border-white/15 rounded-full px-4 py-2 text-xs tracking-widest uppercase">
+                        Your Global Sourcing Partner
+                    </span>
+                </div>
+
+                <div class="relative z-10 max-w-md">
+
+                    <div class="w-14 h-1 bg-[#F36B38] mb-7 rounded-full"></div>
+
+                    <h2 class="text-4xl xl:text-5xl font-bold leading-tight">
+                        Sourcing Made
+                        <span class="text-[#F36B38]">Simple.</span>
+                    </h2>
+
+                    <p class="text-white/70 text-base leading-8 mt-6">
+                        Discover products, connect with opportunities and simplify your global sourcing journey with ZIL Connexion.
+                    </p>
+
+                    <div class="mt-10 space-y-5">
+
+                        <div class="flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center text-[#F36B38] text-lg">
+                                ✓
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-sm">Easy Account Access</h3>
+                                <p class="text-xs text-white/55 mt-1">Manage your shopping experience.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center text-[#F36B38] text-lg">
+                                ✓
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-sm">Explore Products</h3>
+                                <p class="text-xs text-white/55 mt-1">Discover products and new opportunities.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center text-[#F36B38] text-lg">
+                                ✓
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-sm">Stay Connected</h3>
+                                <p class="text-xs text-white/55 mt-1">Keep your account and orders organised.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="relative z-10 pt-8 border-t border-white/15">
+                    <p class="text-xs text-white/45">
+                        © {{ date('Y') }} ZIL Connexion. All rights reserved.
+                    </p>
+                </div>
+
+                <!-- Decorative circles -->
+                <div class="absolute -right-24 -top-24 w-80 h-80 border border-white/10 rounded-full"></div>
+                <div class="absolute -right-12 -top-12 w-56 h-56 border border-[#F36B38]/20 rounded-full"></div>
+
+            </div>
+
         </div>
-    </section>
 
+    </main>
 
-    <script type="module">
-        $(document).ready(function() {
-            $('.loginAction').on('submit', function(e) {
-                e.preventDefault();
-                $('.submitBtn').text('Loading...')
-                var formData = new FormData(this);
+    <script>
+        document.getElementById('togglePassword').addEventListener('click', function () {
+            const password = document.getElementById('password');
 
-                $.ajax({
-                    type: 'POST',
-                    url: url.login, // Make sure this matches your Laravel route
-                    data: formData,
-                    contentType: false,
-                    processData: false,
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    success: function(response) {
-                        if (response.status === 'success') {
-                            $('.msg').text(`${response.message}, ${response.user.name}`).removeClass('text-red-600').addClass('text-green-600');
-
-                            window.location.href = response.redirect;
-                        } else {
-                            $('.msg').text(response.message || 'Login failed.').removeClass('text-green-600').addClass('text-red-600');
-                        }
-                        $('.submitBtn').text('Sign In')
-
-                    },
-                    error: function(xhr) {
-                        let res = xhr.responseJSON;
-                        if (res && res.errors) {
-                            // Display Laravel validation errors
-                            let messages = Object.values(res.errors).flat().join('\n');
-                            $('.msg').text(messages).removeClass('text-green-600').addClass('text-red-600');
-                        } else {
-                            $('.msg').text('An error occurred. Please try again.').removeClass('text-green-600').addClass('text-red-600');
-                        }
-                        $('.submitBtn').text('Sign In')
-
-                    }
-                });
-            });
+            if (password.type === 'password') {
+                password.type = 'text';
+                this.textContent = 'Hide';
+            } else {
+                password.type = 'password';
+                this.textContent = 'Show';
+            }
         });
-
-        let url = {
-            login: "{{ route('login') }}",
-        }
     </script>
-</body>
 
+</body>
 </html>

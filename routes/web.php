@@ -249,6 +249,31 @@ Route::post('/order/cancel', function () {
         ->with('success', 'Your order has been cancelled successfully.');
 
 })->name('checkout.cancel');
+
+// Contact Us page
+Route::get('/contact', function () {
+    return view('contact');
+})->name('contact');
+
+// Contact form submission
+Route::post('/contact', function (Request $request) {
+
+    $validated = $request->validate([
+        'name' => 'required|string|max:100',
+        'email' => 'required|email|max:150',
+        'phone' => 'nullable|string|max:20',
+        'subject' => 'required|string|max:150',
+        'message' => 'required|string|max:2000',
+    ]);
+
+    // Contact form email delivery will be connected
+    // once the recipient email address is configured.
+
+    return redirect()->route('contact')
+        ->with('success', 'Your message has been received. Thank you for contacting us.');
+
+})->name('contact.submit');
+
 // Route::get('/dashboard', function () {
 //     return view('admin/dashboard');
 // })->middleware(['auth', 'verified'])->name('dashboard');
