@@ -93,6 +93,47 @@ Route::get('/checkout', function () {
 })->name('checkout.index');
 
 
+// Update shipping address from order confirmation
+Route::post('/order/update-shipping-address', function (Request $request) {
+
+    $order = session()->get('last_order');
+
+    if (!$order) {
+        return redirect()->route('home');
+    }
+
+    if (($order['status'] ?? '') !== 'Pending') {
+        return redirect()->route('checkout.success')
+            ->with('error', 'This order can no longer be modified.');
+    }
+
+    $validated = $request->validate([
+        'address' => 'required|string|max:500',
+        'city' => 'required|string|max:100',
+        'postal_code' => 'required|string|max:20',
+    ]);
+
+    $order['customer']['address'] = $validated['address'];
+    $order['customer']['city'] = $validated['city'];
+    $order['customer']['postal_code'] = $validated['postal_code'];
+
+    // Update billing address too, only if it was same as shipping.
+    if (!empty($order['customer']['billing_same_as_shipping'])) {
+        $order['customer']['billing_address'] = [
+            'address' => $validated['address'],
+            'city' => $validated['city'],
+            'postal_code' => $validated['postal_code'],
+        ];
+    }
+
+    session()->put('last_order', $order);
+
+    return redirect()->route('checkout.success')
+        ->with('success', 'Shipping address updated successfully.');
+
+})->name('checkout.shipping.update');
+
+
 // Place order
 Route::post('/checkout/place-order', function (Request $request) {
 
@@ -112,7 +153,30 @@ Route::post('/checkout/place-order', function (Request $request) {
         'postal_code'    => 'required|string|max:20',
         'payment_method' => 'required|in:cod,bank_transfer',
         'order_notes'    => 'nullable|string|max:1000',
+        'shipping_method' => 'required|in:standard,express',
+        'billing_same_as_shipping' => 'required|in:0,1',
+        'billing_street' => 'required_if:billing_same_as_shipping,0|nullable|string|max:500',
+        'billing_city' => 'required_if:billing_same_as_shipping,0|nullable|string|max:100',
+        'billing_postal_code' => 'required_if:billing_same_as_shipping,0|nullable|string|max:20',
     ]);
+    $billingSameAsShipping = $validated['billing_same_as_shipping'] === '1';
+
+    $billingAddress = $billingSameAsShipping
+    ? [
+        'address' => $validated['address'],
+        'city' => $validated['city'],
+        'postal_code' => $validated['postal_code'],
+    ]
+    : [
+        'address' => $validated['billing_street'],
+        'city' => $validated['billing_city'],
+        'postal_code' => $validated['billing_postal_code'],
+    ];
+
+    $customer = $validated;
+
+    $customer['billing_same_as_shipping'] = $billingSameAsShipping;
+    $customer['billing_address'] = $billingAddress;
 
     $subtotal = collect($cart)->sum(function ($item) {
         return $item['price'] * $item['quantity'];
@@ -129,7 +193,8 @@ Route::post('/checkout/place-order', function (Request $request) {
 
     $order = [
         'order_number' => 'ZIL-' . Str::upper(Str::random(8)),
-        'customer'     => $validated,
+        'customer' => $customer,
+        'shipping_method' => $validated['shipping_method'],
         'items'        => $cart,
         'subtotal'     => $subtotal,
         'discount'     => $discount,
@@ -158,7 +223,32 @@ Route::get('/order-success', function () {
 
     return view('order-success', compact('order'));
 
-})->name('checkout.success');    
+})->name('checkout.success'); 
+
+// Cancel current order
+Route::post('/order/cancel', function () {
+
+    $order = session()->get('last_order');
+
+    if (!$order) {
+        return redirect()->route('home');
+    }
+
+    // Only pending orders can be cancelled
+    if (($order['status'] ?? '') !== 'Pending') {
+        return redirect()->route('checkout.success')
+            ->with('error', 'This order can no longer be cancelled.');
+    }
+
+    $order['status'] = 'Cancelled';
+    $order['cancelled_at'] = now()->toDateTimeString();
+
+    session()->put('last_order', $order);
+
+    return redirect()->route('checkout.success')
+        ->with('success', 'Your order has been cancelled successfully.');
+
+})->name('checkout.cancel');
 // Route::get('/dashboard', function () {
 //     return view('admin/dashboard');
 // })->middleware(['auth', 'verified'])->name('dashboard');
