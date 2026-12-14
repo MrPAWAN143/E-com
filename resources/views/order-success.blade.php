@@ -40,13 +40,28 @@
                 <i class="fa-solid fa-check text-4xl"></i>
             </div>
 
-            <h1 class="text-2xl md:text-3xl font-bold text-[#14243A]">
-                Thank You! Your Order Has Been Placed.
-            </h1>
+           @if(($order['status'] ?? '') === 'Cancelled')
 
-            <p class="text-gray-500 text-sm mt-3">
-                We have received your order and will process it shortly.
-            </p>
+             <h1 class="text-2xl md:text-3xl font-bold text-red-600 mb-2">
+                 Order Cancelled!
+             </h1>
+
+             <p class="text-gray-600">
+                 Your order has been cancelled successfully.
+                 We hope to serve you again soon.
+             </p>
+
+            @else
+            
+                <h1 class="text-2xl md:text-3xl font-bold text-green-700 mb-2">
+                    Thank You! Your Order Has Been Placed.
+                </h1>
+            
+                <p class="text-gray-600">
+                    We have received your order and will process it shortly.
+                </p>
+            
+            @endif
 
             <div class="mt-6">
                 <p class="text-sm text-gray-500">Order Number</p>
