@@ -28,14 +28,13 @@ Route::get('/about', function () {
     return view('about');
 })->name('about');
 
-
 Route::get('/product-detail/{id}', function ($id) {
 
     // We will fetch the selected product here.
 
     return view('product-detail', compact('id'));
 })->name('product-detail');
-//cart routes
+
 Route::get('/cart', [CartController::class, 'index'])
     ->name('cart.index');
 
