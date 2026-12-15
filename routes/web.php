@@ -10,6 +10,9 @@ use App\Http\Controllers\HomePageUserController;
 use App\Http\Controllers\UserDashboardController;
 use App\Http\Controllers\Product\ProductController;
 use App\Http\Controllers\Product\CategoryController;
+use App\Http\Controllers\CartController;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 Route::get('/', [HomePageUserController::class, 'getUserDetails'])->name('home');
 
@@ -17,17 +20,259 @@ Route::get('/product', function () {
     return view('product');
 })->name('product');
 
-Route::get('/cart', function () {
-    return view('cart');
-})->name('cart');
+// Route::get('/cart', function () {
+//     return view('cart');
+// })->name('cart');
 
 Route::get('/about', function () {
     return view('about');
 })->name('about');
 
-Route::get('/product-detail', function(){
-    return view('product-detail');
+Route::get('/product-detail/{id}', function ($id) {
+
+    // We will fetch the selected product here.
+
+    return view('product-detail', compact('id'));
+
 })->name('product-detail');
+//cart routes
+Route::get('/cart', [CartController::class, 'index'])
+    ->name('cart.index');
+
+Route::post('/cart/add', [CartController::class, 'add'])
+    ->name('cart.add');  
+
+Route::post('/cart/update/{id}', [CartController::class, 'updateQuantity'])
+    ->name('cart.update');
+
+Route::post('/cart/apply-coupon', [CartController::class, 'applyCoupon'])
+    ->name('cart.coupon');
+
+Route::post('/cart/remove-coupon', [CartController::class, 'removeCoupon'])
+    ->name('cart.coupon.remove');
+
+Route::post('/cart/remove/{id}', [CartController::class, 'remove'])
+    ->name('cart.remove');
+
+Route::post('/cart/clear', [CartController::class, 'clear'])
+    ->name('cart.clear'); 
+    
+// Checkout page
+Route::get('/checkout', function () {
+
+    $cart = session()->get('cart', []);
+
+    if (empty($cart)) {
+        return redirect()->route('cart.index')
+            ->with('error', 'Your cart is empty.');
+    }
+
+    $subtotal = collect($cart)->sum(function ($item) {
+        return $item['price'] * $item['quantity'];
+    });
+
+    $couponCode = session()->get('coupon_code');
+    $discount = 0;
+
+    if ($couponCode === 'SAVE10') {
+        $discount = $subtotal * 0.10;
+    } elseif ($couponCode === 'WELCOME100') {
+        $discount = min(100, $subtotal);
+    }
+
+    $total = $subtotal - $discount;
+
+    return view('checkout', compact(
+        'cart',
+        'subtotal',
+        'discount',
+        'total',
+        'couponCode'
+    ));
+
+})->name('checkout.index');
+
+
+// Update shipping address from order confirmation
+Route::post('/order/update-shipping-address', function (Request $request) {
+
+    $order = session()->get('last_order');
+
+    if (!$order) {
+        return redirect()->route('home');
+    }
+
+    if (($order['status'] ?? '') !== 'Pending') {
+        return redirect()->route('checkout.success')
+            ->with('error', 'This order can no longer be modified.');
+    }
+
+    $validated = $request->validate([
+        'address' => 'required|string|max:500',
+        'city' => 'required|string|max:100',
+        'postal_code' => 'required|string|max:20',
+    ]);
+
+    $order['customer']['address'] = $validated['address'];
+    $order['customer']['city'] = $validated['city'];
+    $order['customer']['postal_code'] = $validated['postal_code'];
+
+    // Update billing address too, only if it was same as shipping.
+    if (!empty($order['customer']['billing_same_as_shipping'])) {
+        $order['customer']['billing_address'] = [
+            'address' => $validated['address'],
+            'city' => $validated['city'],
+            'postal_code' => $validated['postal_code'],
+        ];
+    }
+
+    session()->put('last_order', $order);
+
+    return redirect()->route('checkout.success')
+        ->with('success', 'Shipping address updated successfully.');
+
+})->name('checkout.shipping.update');
+
+
+// Place order
+Route::post('/checkout/place-order', function (Request $request) {
+
+    $cart = session()->get('cart', []);
+
+    if (empty($cart)) {
+        return redirect()->route('cart.index')
+            ->with('error', 'Your cart is empty.');
+    }
+
+    $validated = $request->validate([
+        'name'           => 'required|string|max:100',
+        'email'          => 'required|email|max:150',
+        'phone'          => 'required|string|max:20',
+        'address'        => 'required|string|max:500',
+        'city'           => 'required|string|max:100',
+        'postal_code'    => 'required|string|max:20',
+        'payment_method' => 'required|in:cod,bank_transfer',
+        'order_notes'    => 'nullable|string|max:1000',
+        'shipping_method' => 'required|in:standard,express',
+        'billing_same_as_shipping' => 'required|in:0,1',
+        'billing_street' => 'required_if:billing_same_as_shipping,0|nullable|string|max:500',
+        'billing_city' => 'required_if:billing_same_as_shipping,0|nullable|string|max:100',
+        'billing_postal_code' => 'required_if:billing_same_as_shipping,0|nullable|string|max:20',
+    ]);
+    $billingSameAsShipping = $validated['billing_same_as_shipping'] === '1';
+
+    $billingAddress = $billingSameAsShipping
+    ? [
+        'address' => $validated['address'],
+        'city' => $validated['city'],
+        'postal_code' => $validated['postal_code'],
+    ]
+    : [
+        'address' => $validated['billing_street'],
+        'city' => $validated['billing_city'],
+        'postal_code' => $validated['billing_postal_code'],
+    ];
+
+    $customer = $validated;
+
+    $customer['billing_same_as_shipping'] = $billingSameAsShipping;
+    $customer['billing_address'] = $billingAddress;
+
+    $subtotal = collect($cart)->sum(function ($item) {
+        return $item['price'] * $item['quantity'];
+    });
+
+    $couponCode = session()->get('coupon_code');
+    $discount = 0;
+
+    if ($couponCode === 'SAVE10') {
+        $discount = $subtotal * 0.10;
+    } elseif ($couponCode === 'WELCOME100') {
+        $discount = min(100, $subtotal);
+    }
+
+    $order = [
+        'order_number' => 'ZIL-' . Str::upper(Str::random(8)),
+        'customer' => $customer,
+        'shipping_method' => $validated['shipping_method'],
+        'items'        => $cart,
+        'subtotal'     => $subtotal,
+        'discount'     => $discount,
+        'total'        => $subtotal - $discount,
+        'coupon'       => $couponCode,
+        'status'       => 'Pending',
+        'created_at'   => now()->toDateTimeString(),
+    ];
+
+    session()->put('last_order', $order);
+    session()->forget(['cart', 'coupon_code']);
+
+    return redirect()->route('checkout.success');
+
+})->name('checkout.place');
+
+
+// Order confirmation
+Route::get('/order-success', function () {
+
+    $order = session()->get('last_order');
+
+    if (!$order) {
+        return redirect()->route('home');
+    }
+
+    return view('order-success', compact('order'));
+
+})->name('checkout.success'); 
+
+// Cancel current order
+Route::post('/order/cancel', function () {
+
+    $order = session()->get('last_order');
+
+    if (!$order) {
+        return redirect()->route('home');
+    }
+
+    // Only pending orders can be cancelled
+    if (($order['status'] ?? '') !== 'Pending') {
+        return redirect()->route('checkout.success')
+            ->with('error', 'This order can no longer be cancelled.');
+    }
+
+    $order['status'] = 'Cancelled';
+    $order['cancelled_at'] = now()->toDateTimeString();
+
+    session()->put('last_order', $order);
+
+    return redirect()->route('checkout.success')
+        ->with('success', 'Your order has been cancelled successfully.');
+
+})->name('checkout.cancel');
+
+// Contact Us page
+Route::get('/contact', function () {
+    return view('contact');
+})->name('contact');
+
+// Contact form submission
+Route::post('/contact', function (Request $request) {
+
+    $validated = $request->validate([
+        'name' => 'required|string|max:100',
+        'email' => 'required|email|max:150',
+        'phone' => 'nullable|string|max:20',
+        'subject' => 'required|string|max:150',
+        'message' => 'required|string|max:2000',
+    ]);
+
+    // Contact form email delivery will be connected
+    // once the recipient email address is configured.
+
+    return redirect()->route('contact')
+        ->with('success', 'Your message has been received. Thank you for contacting us.');
+
+})->name('contact.submit');
 
 // Route::get('/dashboard', function () {
 //     return view('admin/dashboard');

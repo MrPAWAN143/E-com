@@ -3,6 +3,13 @@
      ZIL CONNEXION - PREMIUM RESPONSIVE HEADER
      Laravel Blade + Tailwind CSS
 =========================================== --}}
+@php
+    $headerCart = session()->get('cart', []);
+    $headerCartCount = collect($headerCart)->sum('quantity');
+    $headerCartSubtotal = collect($headerCart)->sum(function ($item) {
+        return $item['price'] * $item['quantity'];
+    });
+@endphp
 
 <header class="relative z-50 w-full bg-white text-[#14243A] shadow-sm">
 
@@ -26,7 +33,7 @@
                 <span>|</span>
                 <a href="#" class="hover:text-hover-orange">Help & Support</a>
                 <span>|</span>
-                <a href="#" class="hover:text-hover-orange">Contact Us</a>
+                <a href="{{route('contact')}}" class="hover:text-hover-orange">Contact Us</a>
                 <span class="ml-2 font-semibold flex items-center gap-1">🇲🇺 MUR <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="size-6" class="w-3 h-3 mx-auto  text-primary-navy">
                         <path strokeLinecap="round" strokeLinejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
                 </span>
@@ -213,58 +220,128 @@
 
 
                 {{-- CART --}}
-                <div class="group relative">
+<div class="group relative">
 
-                    <button class="relative flex items-center gap-2 rounded-lg p-2 hover:bg-gray-50">
+    {{-- Cart Button --}}
+    <a href="{{ route('cart.index') }}"
+       aria-label="Shopping Cart"
+       class="relative flex items-center gap-2 rounded-lg p-2 hover:bg-gray-50">
 
-                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                                  d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 9H6"/>
-                            <circle cx="10" cy="20" r="1.2"/>
-                            <circle cx="18" cy="20" r="1.2"/>
-                        </svg>
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                  d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 9H6"/>
+            <circle cx="10" cy="20" r="1.2"/>
+            <circle cx="18" cy="20" r="1.2"/>
+        </svg>
 
-                        <span class="hidden text-sm font-semibold sm:block">Cart</span>
+        <span class="hidden text-sm font-semibold sm:block">Cart</span>
 
-                        <span class="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#F36B38] text-[10px] text-white">
-                            0
-                        </span>
+        <span class="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#F36B38] px-1 text-[10px] font-bold text-white">
+            {{ $headerCartCount }}
+        </span>
 
-                    </button>
+    </a>
 
+    {{-- CART DROPDOWN --}}
+    <div class="invisible absolute right-0 top-full z-50 mt-3 w-80 max-w-[90vw] rounded-xl border border-gray-100 bg-white p-5 opacity-0 shadow-xl transition-all duration-200 group-hover:visible group-hover:opacity-100">
 
-                    {{-- CART DROPDOWN --}}
-                    <div class="invisible absolute right-0 top-full z-50 mt-3 w-72 rounded-xl border border-gray-100 bg-white p-5 opacity-0 shadow-xl transition-all duration-200 group-hover:visible group-hover:opacity-100">
+        <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+            <h3 class="font-bold text-[#14243A]">
+                Your Shopping Cart
+            </h3>
 
-                        <h3 class="font-bold text-[#14243A]">
-                            Your Shopping Cart
-                        </h3>
+            <span class="text-xs text-gray-500">
+                {{ $headerCartCount }} Items
+            </span>
+        </div>
 
-                        <div class="py-8 text-center">
+        @if(count($headerCart) > 0)
 
-                            <svg class="mx-auto mb-3 h-10 w-10 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
-                                      d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 9H6"/>
-                            </svg>
+            {{-- Cart Products --}}
+            <div class="max-h-64 space-y-4 overflow-y-auto py-4">
 
-                            <p class="text-sm font-semibold text-gray-700">
-                                Your cart is empty
+                @foreach($headerCart as $item)
+
+                    <div class="flex items-center gap-3">
+
+                        {{-- Product Image --}}
+                        <div class="h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-gray-50">
+                            <img
+                                src="{{ \Illuminate\Support\Str::startsWith($item['image'], ['http://', 'https://']) ? $item['image'] : asset($item['image']) }}"
+                                alt="{{ $item['name'] }}"
+                                class="h-full w-full object-contain p-1">
+                        </div>
+
+                        {{-- Product Details --}}
+                        <div class="min-w-0 flex-1">
+
+                            <h4 class="truncate text-sm font-semibold text-[#14243A]">
+                                {{ $item['name'] }}
+                            </h4>
+
+                            <p class="mt-1 text-xs text-gray-500">
+                                Qty: {{ $item['quantity'] }}
                             </p>
 
-                            <p class="mt-1 text-xs text-gray-400">
-                                Discover products you will love.
+                            <p class="mt-1 text-sm font-bold text-[#F36B38]">
+                                ₹{{ number_format($item['price'] * $item['quantity'], 2) }}
                             </p>
 
                         </div>
 
-                        <a href="{{ url('/') }}"
-                           class="block rounded-full bg-[#F36B38] px-4 py-3 text-center text-sm font-bold text-white hover:bg-[#df5728]">
-                            Start Shopping
-                        </a>
-
                     </div>
 
-                </div>
+                @endforeach
+
+            </div>
+
+            {{-- Cart Subtotal --}}
+            <div class="flex justify-between border-t border-gray-100 pt-4">
+                <span class="font-semibold text-[#14243A]">
+                    Subtotal
+                </span>
+
+                <span class="font-bold text-[#F36B38]">
+                    ₹{{ number_format($headerCartSubtotal, 2) }}
+                </span>
+            </div>
+
+            {{-- View Cart Button --}}
+            <a href="{{ route('cart.index') }}"
+               class="mt-4 block rounded-full bg-[#F36B38] px-4 py-3 text-center text-sm font-bold text-white transition hover:bg-[#df5728]">
+                View Shopping Cart
+            </a>
+
+        @else
+
+            {{-- Empty Cart --}}
+            <div class="py-8 text-center">
+
+                <svg class="mx-auto mb-3 h-10 w-10 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                          d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 9H6"/>
+                </svg>
+
+                <p class="text-sm font-semibold text-gray-700">
+                    Your cart is empty
+                </p>
+
+                <p class="mt-1 text-xs text-gray-400">
+                    Discover products you will love.
+                </p>
+
+            </div>
+
+            <a href="{{ route('product') }}"
+               class="block rounded-full bg-[#F36B38] px-4 py-3 text-center text-sm font-bold text-white hover:bg-[#df5728]">
+                Start Shopping
+            </a>
+
+        @endif
+
+    </div>
+
+</div>
 
 
                 {{-- MOBILE MENU BUTTON --}}

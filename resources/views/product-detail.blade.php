@@ -7,6 +7,7 @@
 @php
     // Demo product data - replace with database data later.
     $product = [
+        'id' => 1,   
         'name' => 'Premium Front Brake Disc Rotor',
         'brand' => 'AutoDrive',
         'sku' => 'ADR-BR-2045',
@@ -202,41 +203,53 @@
                 </div>
 
                 {{-- Quantity and Cart --}}
-                <div class="mt-7">
-                    <label class="block text-sm font-bold text-[#14243A] mb-3">
-                        Quantity
-                    </label>
+                
+<form action="{{ route('cart.add') }}" method="POST">
+    @csrf
 
-                    <div class="flex flex-wrap gap-3">
-                        <div class="flex items-center border border-gray-200 rounded-lg h-12">
-                            <button type="button" id="quantity-minus"
-                                class="w-10 h-full text-gray-600 hover:text-[#F36B38]">
-                                <i class="fa-solid fa-minus text-xs"></i>
-                            </button>
+    {{-- Product Information --}}
+    <input type="hidden" name="id" value="{{ $product['id'] }}">
+    <input type="hidden" name="name" value="{{ $product['name'] }}">
+    <input type="hidden" name="image" value="{{ $images[0] }}">
+    <input type="hidden" name="price" value="{{ $product['price'] }}">
 
-                            <input type="number" id="product-quantity"
-                                value="1" min="1"
-                                class="w-12 text-center border-0 focus:ring-0 text-sm font-bold text-[#14243A]">
+    {{-- Quantity Counter --}}
+    <div class="flex flex-col sm:flex-row sm:items-center gap-3">
 
-                            <button type="button" id="quantity-plus"
-                                class="w-10 h-full text-gray-600 hover:text-[#F36B38]">
-                                <i class="fa-solid fa-plus text-xs"></i>
-                            </button>
-                        </div>
+    {{-- Quantity Counter --}}
+    <div class="flex items-center border border-gray-300 rounded-lg overflow-hidden w-fit">
+        <button type="button"
+            id="quantity-minus"
+            class="w-10 h-11 hover:bg-gray-100 text-lg">
+            −
+        </button>
 
-                        <button type="button"
-                            class="flex-1 min-w-[150px] h-12 rounded-lg bg-[#F36B38] hover:bg-[#df5728] text-white font-bold text-sm transition shadow-md shadow-orange-100">
-                            <i class="fa-solid fa-cart-shopping mr-2"></i>
-                            Add to Cart
-                        </button>
-                    </div>
+        <input type="number"
+            name="quantity"
+            id="product-quantity"
+            value="1"
+            min="1"
+            max="99"
+            readonly
+            class="w-12 h-11 text-center border-x border-gray-300 outline-none">
 
-                    <button type="button"
-                        class="w-full h-12 mt-3 rounded-lg bg-[#14243A] hover:bg-[#203954] text-white font-bold text-sm transition">
-                        Buy Now
-                        <i class="fa-solid fa-arrow-right ml-2"></i>
-                    </button>
-                </div>
+        <button type="button"
+            id="quantity-plus"
+            class="w-10 h-11 hover:bg-gray-100 text-lg">
+            +
+        </button>
+    </div>
+
+    {{-- Add to Cart Button --}}
+    <button type="submit"
+        class="bg-[#F36B38] text-white px-6 py-3 rounded-lg hover:bg-[#e55b2b] transition">
+        <i class="fa-solid fa-cart-shopping mr-2"></i>
+        Add to Cart
+    </button>
+
+</div>
+</form>
+
 
                 {{-- Delivery Information --}}
                 <div class="border-t border-gray-100 mt-7 pt-6 space-y-4">
@@ -595,5 +608,15 @@
         });
 
     });
+
+    function changeProductQuantity(change) {
+    const input = document.getElementById('product-quantity');
+
+    let quantity = parseInt(input.value) || 1;
+
+    quantity = Math.max(1, Math.min(99, quantity + change));
+
+    input.value = quantity;
+}
 </script>
 @endsection
