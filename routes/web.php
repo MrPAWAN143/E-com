@@ -283,6 +283,20 @@ Route::get('/order-tracking', function(){
     return view('order-tracking');
 })->name('order.tracking');
 
+// FAQ page
+Route::get('/faq', function () {
+    return view('faq');
+})->name('faq');
+
+// Shipping & Delivery Policy
+Route::get('/shipping-policy', function () {
+    return view('shipping-policy');
+})->name('shipping.policy');
+
+// Return & Refund Policy
+Route::get('/return-policy', function () {
+    return view('return-refund-policy');
+})->name('return.refund.policy');
 // Route::get('/dashboard', function () {
 //     return view('admin/dashboard');
 // })->middleware(['auth', 'verified'])->name('dashboard');
