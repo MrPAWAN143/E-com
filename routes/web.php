@@ -33,14 +33,13 @@ Route::get('/product-detail/{id}', function ($id) {
     // We will fetch the selected product here.
 
     return view('product-detail', compact('id'));
-
 })->name('product-detail');
-//cart routes
+
 Route::get('/cart', [CartController::class, 'index'])
     ->name('cart.index');
 
 Route::post('/cart/add', [CartController::class, 'add'])
-    ->name('cart.add');  
+    ->name('cart.add');
 
 Route::post('/cart/update/{id}', [CartController::class, 'updateQuantity'])
     ->name('cart.update');
@@ -55,8 +54,8 @@ Route::post('/cart/remove/{id}', [CartController::class, 'remove'])
     ->name('cart.remove');
 
 Route::post('/cart/clear', [CartController::class, 'clear'])
-    ->name('cart.clear'); 
-    
+    ->name('cart.clear');
+
 // Checkout page
 Route::get('/checkout', function () {
 
@@ -89,7 +88,6 @@ Route::get('/checkout', function () {
         'total',
         'couponCode'
     ));
-
 })->name('checkout.index');
 
 
@@ -130,7 +128,6 @@ Route::post('/order/update-shipping-address', function (Request $request) {
 
     return redirect()->route('checkout.success')
         ->with('success', 'Shipping address updated successfully.');
-
 })->name('checkout.shipping.update');
 
 
@@ -162,16 +159,16 @@ Route::post('/checkout/place-order', function (Request $request) {
     $billingSameAsShipping = $validated['billing_same_as_shipping'] === '1';
 
     $billingAddress = $billingSameAsShipping
-    ? [
-        'address' => $validated['address'],
-        'city' => $validated['city'],
-        'postal_code' => $validated['postal_code'],
-    ]
-    : [
-        'address' => $validated['billing_street'],
-        'city' => $validated['billing_city'],
-        'postal_code' => $validated['billing_postal_code'],
-    ];
+        ? [
+            'address' => $validated['address'],
+            'city' => $validated['city'],
+            'postal_code' => $validated['postal_code'],
+        ]
+        : [
+            'address' => $validated['billing_street'],
+            'city' => $validated['billing_city'],
+            'postal_code' => $validated['billing_postal_code'],
+        ];
 
     $customer = $validated;
 
@@ -208,7 +205,6 @@ Route::post('/checkout/place-order', function (Request $request) {
     session()->forget(['cart', 'coupon_code']);
 
     return redirect()->route('checkout.success');
-
 })->name('checkout.place');
 
 
@@ -222,8 +218,7 @@ Route::get('/order-success', function () {
     }
 
     return view('order-success', compact('order'));
-
-})->name('checkout.success'); 
+})->name('checkout.success');
 
 // Cancel current order
 Route::post('/order/cancel', function () {
@@ -247,7 +242,6 @@ Route::post('/order/cancel', function () {
 
     return redirect()->route('checkout.success')
         ->with('success', 'Your order has been cancelled successfully.');
-
 })->name('checkout.cancel');
 
 // Contact Us page
@@ -271,57 +265,7 @@ Route::post('/contact', function (Request $request) {
 
     return redirect()->route('contact')
         ->with('success', 'Your message has been received. Thank you for contacting us.');
-
 })->name('contact.submit');
-//blog page 
-Route::get('/blog', function () {
-    return view('blog');
-})->name('blog');
-
-//order tracking
-Route::get('/order-tracking', function(){
-    return view('order-tracking');
-})->name('order.tracking');
-
-// Route::get('/dashboard', function () {
-//     return view('admin/dashboard');
-// })->middleware(['auth', 'verified'])->name('dashboard');
-
-// Route::middleware('auth')->group(function () {
-//     Route::get('dashboard', [DashboardController::class, 'getUserDetails'])->name('dashboard');
-//     Route::get('super_admin/add-category', [CategoryController::class, 'addCategory'])->name('add-category');
-//     Route::post('super_admin/add-category', [CategoryController::class, 'storeCategory'])->name('add-category');
-//     Route::get('super_admin/categories', [CategoryController::class, 'index'])->name('category-list');
-//     Route::get('admin/categories', [CategoryController::class, 'index'])->name('category-list');
-//     Route::get('super_admin/category/edit/{slug}', [CategoryController::class, 'edit'])->name('edit-category');
-//     Route::post('super_admin/category/update/{id}', [CategoryController::class, 'update'])->name('update-category');
-//     Route::get('super-admin/add-subcategory', [SubCategoryController::class, 'addSubCategory'])->name('super.add_SubCategory');
-//     Route::get('admin/add-subcategory', [SubCategoryController::class, 'addSubCategory'])->name('add_SubCategory');
-//     Route::post('super-admin/add-subcategory', [SubCategoryController::class, 'storeSubCategory'])->name('add_SubCategory');
-//     Route::post('admin/add-subcategory', [SubCategoryController::class, 'storeSubCategory'])->name('add_SubCategory');
-//     Route::get('/get-subcategories/{category_id}', [SubCategoryController::class, 'getSubcategories'])->name('get.subcategories');
-
-// });
-
-
-// Route::middleware('auth')->group(function () {
-//       Route::get('admin/add-product', [ProductController::class, 'showAddProductForm'])->name('add-product');
-//    Route::post('admin/add-product', [ProductController::class, 'addProduct'])->name('admin.addProduct');
-//     Route::get('admin/product-list', [ProductController::class, 'productList'])->name('product-list');
-//     Route::get('admin/product/edit/{slug}', [ProductController::class, 'editProduct'])->name('edit-product');
-//     Route::post('admin/product/update/{id}', [ProductController::class, 'updateProduct'])->name('update-product');
-//     Route::post('admin/product-list', [ProductController::class, 'productList'])->name('dataCount');
-//     Route::post('admin/toggle-product-status', [ProductController::class, 'toggleProductStatus'])->name('toggle-product-status');
-
-// });
-
-// Route::middleware('auth')->group(function () {
-//     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-//     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-//     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-//     Route::get('user-dashboard', [UserDashboardController::class, 'showUserDashboard'])->name('user.dashboard');
-// });
-
 
 /*
 |--------------------------------------------------------------------------
@@ -427,6 +371,46 @@ Route::middleware(['auth'])->group(function () {
 Route::post('/check-username', [CheckUserController::class, 'checkUsername'])->name('check.username');
 
 
+
+
+// Route::get('/dashboard', function () {
+//     return view('admin/dashboard');
+// })->middleware(['auth', 'verified'])->name('dashboard');
+
+// Route::middleware('auth')->group(function () {
+//     Route::get('dashboard', [DashboardController::class, 'getUserDetails'])->name('dashboard');
+//     Route::get('super_admin/add-category', [CategoryController::class, 'addCategory'])->name('add-category');
+//     Route::post('super_admin/add-category', [CategoryController::class, 'storeCategory'])->name('add-category');
+//     Route::get('super_admin/categories', [CategoryController::class, 'index'])->name('category-list');
+//     Route::get('admin/categories', [CategoryController::class, 'index'])->name('category-list');
+//     Route::get('super_admin/category/edit/{slug}', [CategoryController::class, 'edit'])->name('edit-category');
+//     Route::post('super_admin/category/update/{id}', [CategoryController::class, 'update'])->name('update-category');
+//     Route::get('super-admin/add-subcategory', [SubCategoryController::class, 'addSubCategory'])->name('super.add_SubCategory');
+//     Route::get('admin/add-subcategory', [SubCategoryController::class, 'addSubCategory'])->name('add_SubCategory');
+//     Route::post('super-admin/add-subcategory', [SubCategoryController::class, 'storeSubCategory'])->name('add_SubCategory');
+//     Route::post('admin/add-subcategory', [SubCategoryController::class, 'storeSubCategory'])->name('add_SubCategory');
+//     Route::get('/get-subcategories/{category_id}', [SubCategoryController::class, 'getSubcategories'])->name('get.subcategories');
+
+// });
+
+
+// Route::middleware('auth')->group(function () {
+//       Route::get('admin/add-product', [ProductController::class, 'showAddProductForm'])->name('add-product');
+//    Route::post('admin/add-product', [ProductController::class, 'addProduct'])->name('admin.addProduct');
+//     Route::get('admin/product-list', [ProductController::class, 'productList'])->name('product-list');
+//     Route::get('admin/product/edit/{slug}', [ProductController::class, 'editProduct'])->name('edit-product');
+//     Route::post('admin/product/update/{id}', [ProductController::class, 'updateProduct'])->name('update-product');
+//     Route::post('admin/product-list', [ProductController::class, 'productList'])->name('dataCount');
+//     Route::post('admin/toggle-product-status', [ProductController::class, 'toggleProductStatus'])->name('toggle-product-status');
+
+// });
+
+// Route::middleware('auth')->group(function () {
+//     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+//     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+//     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+//     Route::get('user-dashboard', [UserDashboardController::class, 'showUserDashboard'])->name('user.dashboard');
+// });
 
 
 
