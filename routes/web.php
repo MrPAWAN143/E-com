@@ -273,6 +273,15 @@ Route::post('/contact', function (Request $request) {
         ->with('success', 'Your message has been received. Thank you for contacting us.');
 
 })->name('contact.submit');
+//blog page 
+Route::get('/blog', function () {
+    return view('blog');
+})->name('blog');
+
+//order tracking
+Route::get('/order-tracking', function(){
+    return view('order-tracking');
+})->name('order.tracking');
 
 // Route::get('/dashboard', function () {
 //     return view('admin/dashboard');

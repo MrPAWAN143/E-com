@@ -130,7 +130,7 @@
                     </li>
 
                     <li>
-                        <a href="/shop" class="hover:text-[#F36B38] transition">Shop</a>
+                        <a href="{{route('product')}}" class="hover:text-[#F36B38] transition">Shop</a>
                     </li>
 
                     <li>
@@ -138,7 +138,7 @@
                     </li>
 
                     <li>
-                        <a href="/blogs" class="hover:text-[#F36B38] transition">Blogs</a>
+                        <a href="{{route('blog')}}" class="hover:text-[#F36B38] transition">Blogs</a>
                     </li>
 
                 </ul>

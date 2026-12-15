@@ -158,7 +158,7 @@
 
 
                 {{-- Login Security --}}
-                <a href="{{ route('password.request') }}"
+                <a href="{{ route('profile.edit') }}"
                    class="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-lg hover:border-[#F36B38]/40 transition duration-300 group block">
 
                     <div class="flex items-start justify-between mb-5">

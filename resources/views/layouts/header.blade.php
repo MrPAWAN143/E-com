@@ -29,9 +29,9 @@
             </div>
 
             <div class="flex items-center gap-4 text-primary-navy">
-                <a href="#" class="hover:text-hover-orange">Track Order</a>
+                <a href="{{route('order.tracking')}}" class="hover:text-hover-orange">Track Order</a>
                 <span>|</span>
-                <a href="#" class="hover:text-hover-orange">Help & Support</a>
+                <a href="{{route('contact')}}" class="hover:text-hover-orange">Help & Support</a>
                 <span>|</span>
                 <a href="{{route('contact')}}" class="hover:text-hover-orange">Contact Us</a>
                 <span class="ml-2 font-semibold flex items-center gap-1">🇲🇺 MUR <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="size-6" class="w-3 h-3 mx-auto  text-primary-navy">
