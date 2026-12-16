@@ -188,23 +188,23 @@
                 <ul class="space-y-3 text-sm text-gray-300">
 
                     <li>
-                        <a href="/contact" class="hover:text-[#F36B38] transition">Help & Support</a>
+                        <a href="{{route('contact')}}" class="hover:text-[#F36B38] transition">Help & Support</a>
                     </li>
 
                     <li>
-                        <a href="/shipping-policy" class="hover:text-[#F36B38] transition">Shipping Policy</a>
+                        <a href="{{route('shipping.policy')}}" class="hover:text-[#F36B38] transition">Shipping Policy</a>
                     </li>
 
                     <li>
-                        <a href="/return-policy" class="hover:text-[#F36B38] transition">Return & Refund</a>
+                        <a href="{{route('return.refund.policy')}}" class="hover:text-[#F36B38] transition">Return & Refund</a>
                     </li>
 
                     <li>
-                        <a href="/privacy-policy" class="hover:text-[#F36B38] transition">Privacy Policy</a>
+                        <a href="{{route('privacy.policy')}}" class="hover:text-[#F36B38] transition">Privacy Policy</a>
                     </li>
 
                     <li>
-                        <a href="/terms" class="hover:text-[#F36B38] transition">Terms & Conditions</a>
+                        <a href="{{route('terms.conditions')}}" class="hover:text-[#F36B38] transition">Terms & Conditions</a>
                     </li>
 
                 </ul>
