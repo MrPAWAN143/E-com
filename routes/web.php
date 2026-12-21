@@ -266,6 +266,79 @@ Route::post('/contact', function (Request $request) {
     return redirect()->route('contact')
         ->with('success', 'Your message has been received. Thank you for contacting us.');
 })->name('contact.submit');
+//blog page 
+Route::get('/blog', function () {
+    return view('blog');
+})->name('blog');
+
+//order tracking
+Route::get('/order-tracking', function(){
+    return view('order-tracking');
+})->name('order.tracking');
+
+// FAQ page
+Route::get('/faq', function () {
+    return view('faq');
+})->name('faq');
+
+// Shipping & Delivery Policy
+Route::get('/shipping-policy', function () {
+    return view('shipping-policy');
+})->name('shipping.policy');
+
+// Return & Refund Policy
+Route::get('/return-policy', function () {
+    return view('return-refund-policy');
+})->name('return.refund.policy');
+
+//terms & conditions
+Route::get('/terms-conditions', function(){
+    return view('terms-conditions');
+})->name('terms.conditions');
+
+//privacy policy
+Route::get('/privacy-policy', function () {
+    return view('privacy-policy');
+})->name('privacy.policy');
+// Route::get('/dashboard', function () {
+//     return view('admin/dashboard');
+// })->middleware(['auth', 'verified'])->name('dashboard');
+
+// Route::middleware('auth')->group(function () {
+//     Route::get('dashboard', [DashboardController::class, 'getUserDetails'])->name('dashboard');
+//     Route::get('super_admin/add-category', [CategoryController::class, 'addCategory'])->name('add-category');
+//     Route::post('super_admin/add-category', [CategoryController::class, 'storeCategory'])->name('add-category');
+//     Route::get('super_admin/categories', [CategoryController::class, 'index'])->name('category-list');
+//     Route::get('admin/categories', [CategoryController::class, 'index'])->name('category-list');
+//     Route::get('super_admin/category/edit/{slug}', [CategoryController::class, 'edit'])->name('edit-category');
+//     Route::post('super_admin/category/update/{id}', [CategoryController::class, 'update'])->name('update-category');
+//     Route::get('super-admin/add-subcategory', [SubCategoryController::class, 'addSubCategory'])->name('super.add_SubCategory');
+//     Route::get('admin/add-subcategory', [SubCategoryController::class, 'addSubCategory'])->name('add_SubCategory');
+//     Route::post('super-admin/add-subcategory', [SubCategoryController::class, 'storeSubCategory'])->name('add_SubCategory');
+//     Route::post('admin/add-subcategory', [SubCategoryController::class, 'storeSubCategory'])->name('add_SubCategory');
+//     Route::get('/get-subcategories/{category_id}', [SubCategoryController::class, 'getSubcategories'])->name('get.subcategories');
+
+// });
+
+
+// Route::middleware('auth')->group(function () {
+//       Route::get('admin/add-product', [ProductController::class, 'showAddProductForm'])->name('add-product');
+//    Route::post('admin/add-product', [ProductController::class, 'addProduct'])->name('admin.addProduct');
+//     Route::get('admin/product-list', [ProductController::class, 'productList'])->name('product-list');
+//     Route::get('admin/product/edit/{slug}', [ProductController::class, 'editProduct'])->name('edit-product');
+//     Route::post('admin/product/update/{id}', [ProductController::class, 'updateProduct'])->name('update-product');
+//     Route::post('admin/product-list', [ProductController::class, 'productList'])->name('dataCount');
+//     Route::post('admin/toggle-product-status', [ProductController::class, 'toggleProductStatus'])->name('toggle-product-status');
+
+// });
+
+// Route::middleware('auth')->group(function () {
+//     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+//     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+//     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+//     Route::get('user-dashboard', [UserDashboardController::class, 'showUserDashboard'])->name('user.dashboard');
+// });
+
 
 /*
 |--------------------------------------------------------------------------
