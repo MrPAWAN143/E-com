@@ -147,7 +147,7 @@ class ProductController extends Controller
 
                 return view('admin.Product.editProductForm', compact('product', 'categories', 'subCategory', 'productImages'));
             } else {
-                return redirect()->route('product-list')->with('error', 'Product not found.');
+                return redirect()->route('admin.products.index')->with('error', 'Product not found.');
             }
         }
     }
@@ -172,10 +172,10 @@ class ProductController extends Controller
                 'images.*' => 'nullable|image|mimes:jpg,jpeg,png,webp',
                 'description' => 'nullable|string',
             ]);
-            
+
             $validated['slug'] = Str::slug(strtolower($validated['slug'])) ?: Str::slug(strtolower($validated['name']));
             $validated['stock'] = $validated['quantity'] > 0 ? 'In Stock' : 'Out of Stock';
-            
+
             if ($validated['sub_category_id'] == null) {
                 return response()->json([
                     'status' => 'Error',
@@ -188,7 +188,7 @@ class ProductController extends Controller
                 $image->move(public_path('uploads/products'), $filename);
                 $validated['featured_image'] = '/uploads/products/' . $filename;
             }
-            
+
             if ($validated['discount_price'] > 0 && $validated['discount_price'] < 100) {
                 $validated['discount_price'] = ($validated['price'] * $validated['discount_price']) / 100;
                 $validated['is_discount'] = 1;
@@ -201,7 +201,7 @@ class ProductController extends Controller
                     'message' => 'Discount price should be between 0 and 100.',
                 ]);
             }
-            
+
             $product = Product::find($id);
             $imagePaths = [];
             if ($request->hasFile('images')) {
@@ -237,9 +237,9 @@ class ProductController extends Controller
                 ]);
             }
 
-           if($product->parent_id === $request->user()->id){
+            if ($product->parent_id === $request->user()->id) {
                 $product->parent_id = $request->user()->id;
-            }else{
+            } else {
                 return response()->json([
                     'status' => 'Error',
                     'message' => 'Unauthorized access.',

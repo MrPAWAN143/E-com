@@ -2,116 +2,634 @@
 
 @section('title' , "Product List" )
 
+
 @section('showForm')
-<section class="container bg-white dark:bg-gray-900 px-4 py-8 mx-auto ">
-  <div class="mb-6 flex justify-between items-center">
-    <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Add Product</h2>
-    <a href="{{route('product-list')}}" class="inline-flex items-center text-blue-600 dark:text-blue-500 hover:underline font-medium">
+
+<section class="container bg-white p-4 mx-auto">
+
+  {{-- PAGE HEADER --}}
+  <div class="mb-6 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
+
+    <div>
+      <h2 class="text-2xl font-bold text-gray-900 ">
+        Add a New Product
+      </h2>
+      <p class="text-sm text-gray-500 mt-1">
+        Create and manage your product listing.
+      </p>
+    </div>
+
+    <a href="{{ route('admin.products.index') }}"
+      class="inline-flex items-center text-blue-600  hover:underline font-medium">
+
       Product List
-      <svg class="w-4 h-4 ml-2 rtl:rotate-180" fill="none" viewBox="0 0 14 10">
-        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+
+      <svg class="w-4 h-4 ml-2" fill="none" viewBox="0 0 14 10">
+        <path stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
           d="M1 5h12m0 0L9 1m4 4L9 9" />
       </svg>
     </a>
-  </div>
-  <form id="addProduct" method="post" enctype="multipart/form-data">
-    <div class="grid gap-4 sm:grid-cols-2 sm:gap-6">
-      <div class="w-full">
-        <label for="name" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Product Name</label>
-        <input type="text" name="name" id="name" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" placeholder="Type product name" required="">
-      </div>
-      <div class="w-full">
-        <label for="slug" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Slug</label>
-        <input type="text" name="slug" id="slug" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" placeholder="Slug">
-      </div>
-      <div>
-        <label for="selectcategory" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Category</label>
-        <select id="selectcategory" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
-          <option value="">Select Category</option>
-          @foreach($category as $cat)
-          <option value="{{ $cat->id }}">{{ $cat->name }}</option>
-          @endforeach
-        </select>
-      </div>
-      <div>
-        <label for="sub_category" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Sub Category</label>
-        <select id="sub_category" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
-          <option value="">Select Sub Category</option>
 
-        </select>
+  </div>
+
+
+  {{-- PRODUCT STEP HEADER --}}
+  <div class="bg-white border border-gray-300 rounded-xl p-3 sm:p-4 mb-6">
+
+
+    {{-- PRODUCT STEP HEADER --}}
+    <div class="mb-6">
+
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
+          Add a New Product
+        </h2>
       </div>
-      <div>
-        <label for="price" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Price (₹)</label>
-        <input type="text" name="price" id="price" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" placeholder="₹2499" required="">
-      </div>
-      <div>
-        <label for="discount_price" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Discount (%)</label>
-        <input type="text" name="discount_price" id="discount_price" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" placeholder="10">
-      </div>
-      <div>
-        <label for="quantity" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Quantity</label>
-        <input type="number" name="quantity" id="quantity" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" placeholder="10">
-      </div>
-      <div class="w-full">
-        <label for="meta_title" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Meta Title</label>
-        <input type="text" name="meta_title" id="meta_title" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" placeholder="Meta Title">
-      </div>
-      <div class="w-full">
-        <label for="meta_description" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Meta Description</label>
-        <input type="text" name="meta_description" id="meta_description" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" placeholder="Meta Decription">
-      </div>
-      <div class="w-full">
-        <label for="meta_keywords" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Meta Keyword</label>
-        <input type="text" name="meta_keywords" id="meta_keywords" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" placeholder="Meta Decription">
-      </div>
-      <div>
-        <label for="is_active" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Status</label>
-        <select id="is_active" name="is_active" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
-          <option value="">Select Status</option>
-          <option value="1">Active</option>
-          <option value="0">Inactive</option>
-        </select>
-      </div>
-      <div>
-        <label for="featured_image" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Featured Image</label>
-        <input type="file" name="featured_image" id="featured_image" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" placeholder="Type product name">
-      </div>
-      <div class="sm:col-span-2">
-        <div class="flex items-center justify-center w-full">
-          <label for="dropzone-file" class="flex flex-col items-center justify-center w-full h-64 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 dark:hover:bg-gray-800 dark:bg-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:hover:border-gray-500 ">
-            <div class="flex flex-col items-center justify-center pt-5 pb-6">
-              <svg class="w-8 h-8 mb-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 16">
-                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2" />
-              </svg>
-              <p class="mb-2 text-sm text-gray-500 dark:text-gray-400"><span class="font-semibold">Click to upload</span> or drag and drop</p>
-              <p class="text-xs text-gray-500 dark:text-gray-400">PNG, JPG, WEBP</p>
-            </div>
-            <input id="dropzone-file" name="images[]" type="file" class="hidden" multiple />
-          </label>
+
+      <div class="w-full overflow-x-auto pb-2">
+        <div class="flex items-center min-w-[850px] w-full"
+          id="productStepHeader">
+
+          @php
+          $productSteps = [
+          1 => 'Product Details',
+          2 => 'Variations',
+          3 => 'Offer',
+          4 => 'Images',
+          5 => 'Description',
+          6 => 'Keywords',
+          7 => 'More Details',
+          ];
+          @endphp
+
+          @foreach($productSteps as $number => $label)
+
+          <div class="flex items-center flex-1 last:flex-none">
+
+            {{-- STEP BUTTON --}}
+            <button type="button"
+              data-step-target="{{ $number }}"
+              class="product-step-btn relative z-10 flex items-center justify-center gap-1 px-2 py-1 rounded-full border border-gray-200 bg-white  transition-all duration-200">
+
+              <span class="step-number w-5 h-5 rounded-full flex items-center justify-center text-xs font-semibold shrink-0 bg-gray-100 text-gray-600">
+                {{ $number }}
+              </span>
+
+              <span class="text-xs font-semibold whitespace-nowrap text-gray-700">
+                {{ $label }}
+              </span>
+
+            </button>
+            {{-- CONNECTING LINE --}}
+            @if($number !== count($productSteps))
+            <div class="step-connector flex-1 h-px bg-gray-300 w-[10px]"></div>
+            @endif
+
+
+
+          </div>
+
+          @endforeach
+
         </div>
       </div>
 
-      <div class="sm:col-span-2">
-        <label for="description" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Description</label>
-        <textarea id="ckeditor" rows="8" class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" placeholder="Your description here"></textarea>
+    </div>
+
+
+    {{-- PROGRESS BAR --}}
+    <div class="w-full bg-gray-100 h-1.5 rounded-full mt-2 overflow-hidden">
+      <div id="productStepProgress"
+        class="h-full bg-orange-400 rounded-full transition-all duration-300"
+        style="width: 14.28%">
       </div>
     </div>
-    <button type="submit" class="inline-flex items-center px-5 py-2.5 mt-4 sm:mt-6 text-sm font-medium text-center text-white bg-primary-700 rounded-lg focus:ring-4 focus:ring-primary-200 dark:focus:ring-primary-900 hover:bg-primary-800">
-      Add product
-    </button>
-  </form>
+
+    <div class="flex justify-between mt-2">
+      <p class="text-xs text-gray-500" id="productStepLabel">
+        Step 1 of 7: Product Details
+      </p>
+      <p class="text-xs font-semibold text-orange-600" id="productStepPercentage">
+        14%
+      </p>
+    </div>
+
   </div>
+
+
+  {{-- PRODUCT FORM --}}
+  <form action="{{ route('admin.products.store') }}"
+    method="POST"
+    enctype="multipart/form-data"
+    id="productWizardForm">
+
+    @csrf
+
+    {{-- STEP 1: PRODUCT DETAILS --}}
+    @include('admin.Product.Form.step_1')
+
+    {{-- STEP 2: VARIATIONS --}}
+    @include('admin.Product.Form.step_2')
+
+    {{-- STEP 3: OFFER & PRICING --}}
+    @include('admin.Product.Form.step_3')
+
+    {{-- STEP 4: PRODUCT IMAGES --}}
+    @include('admin.Product.Form.step_4')
+
+    {{-- STEP 5: DESCRIPTION --}}
+    @include('admin.Product.Form.step_5')
+
+    {{-- STEP 6: KEYWORDS --}}
+    @include('admin.Product.Form.step_6')
+
+    {{-- STEP 7: MORE DETAILS --}}
+    @include('admin.Product.Form.step_7')
+
+
+
+    {{-- WIZARD NAVIGATION --}}
+    <div class="bg-white border border-gray-300 rounded-xl p-4 mt-6">
+
+      <div class="flex flex-col sm:flex-row justify-between gap-3">
+
+        {{-- PREVIOUS --}}
+        <button type="button"
+          id="previousProductStep"
+          disabled
+          class="inline-flex justify-center items-center gap-2 px-5 py-2.5 border border-gray-300 rounded-lg text-sm font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed">
+
+          <x-heroicon-o-arrow-left class="w-4 h-4" />
+          Previous
+        </button>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+
+          {{-- SAVE DRAFT --}}
+          <button type="button"
+            id="saveProductDraft"
+            class="inline-flex justify-center items-center gap-2 px-5 py-2.5 border border-gray-300 rounded-lg text-sm font-semibold text-gray-700 hover:bg-gray-50">
+
+            <x-heroicon-o-document-check class="w-4 h-4" />
+            Save as Draft
+          </button>
+
+          {{-- NEXT --}}
+          <button type="button"
+            id="nextProductStep"
+            class="inline-flex justify-center items-center gap-2 px-6 py-2.5 bg-orange-400 hover:bg-orange-500 text-white rounded-lg text-sm font-semibold">
+
+            Continue
+            <x-heroicon-o-arrow-right class="w-4 h-4" />
+          </button>
+
+          {{-- FINAL SUBMIT --}}
+          <button type="submit"
+            id="submitProduct"
+            class="hidden inline-flex justify-center items-center gap-2 px-6 py-2.5 bg-orange-400 hover:bg-orange-500 text-white rounded-lg text-sm font-semibold">
+
+            Submit Product
+            <x-heroicon-o-check class="w-4 h-4" />
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </form>
+
+
 </section>
 @endsection
 
 
+
 @section('javascript')
 <script>
-  window.url = {
-        addProduct: "{{ route('admin.addProduct') }}",
-        productList: "{{ route('product-list') }}",
+  document.addEventListener('DOMContentLoaded', function() {
 
+    // ==========================================
+    // CONFIGURATION
+    // ==========================================
+
+    let currentStep = 1;
+    const totalSteps = 7;
+
+    const stepNames = {
+      1: 'Product Details',
+      2: 'Variations',
+      3: 'Offer & Pricing',
+      4: 'Images',
+      5: 'Description',
+      6: 'Keywords',
+      7: 'More Details'
     };
+
+    const stepButtons = document.querySelectorAll('.product-step-btn');
+    const stepPanels = document.querySelectorAll('.step-panel');
+
+    const previousButton = document.getElementById('previousProductStep');
+    const nextButton = document.getElementById('nextProductStep');
+    const submitButton = document.getElementById('submitProduct');
+
+    const progressBar = document.getElementById('productStepProgress');
+    const stepLabel = document.getElementById('productStepLabel');
+    const percentageLabel = document.getElementById('productStepPercentage');
+
+    const productForm = document.getElementById('productWizardForm');
+
+    console.log('Step Buttons:', stepButtons.length);
+    console.log('Step Panels:', stepPanels.length);
+    console.log('Navigation:', {
+      previous: !!previousButton,
+      next: !!nextButton,
+      submit: !!submitButton
+    });
+    // ==========================================
+    // CHECK REQUIRED ELEMENTS
+    // ==========================================
+
+    if (!stepPanels.length) {
+      console.error('Product wizard: No .step-panel elements found.');
+      return;
+    }
+
+    if (!stepButtons.length) {
+      console.warn('Product wizard: No .product-step-btn elements found.');
+    }
+
+
+    // ==========================================
+    // SYNC CKEDITOR
+    // ==========================================
+
+    function syncEditors() {
+
+      if (typeof CKEDITOR !== 'undefined') {
+
+        Object.values(CKEDITOR.instances).forEach(editor => {
+          editor.updateElement();
+        });
+
+      }
+
+    }
+
+
+    // ==========================================
+    // VALIDATE CURRENT STEP
+    // ==========================================
+
+    function validateStep(step) {
+      return true;
+
+      syncEditors();
+
+      const panel = document.querySelector(
+        `.step-panel[data-step="${step}"]`
+      );
+
+      if (!panel) return false;
+
+      const fields = panel.querySelectorAll(
+        'input[required], select[required], textarea[required]'
+      );
+
+      for (const field of fields) {
+
+        if (field.disabled) continue;
+
+        // Ignore unchecked radio/checkbox fields here.
+        // Native validation handles required groups.
+        if (!field.checkValidity()) {
+
+          field.reportValidity();
+          field.focus();
+
+          return false;
+        }
+
+      }
+
+      return true;
+    }
+
+
+    // ==========================================
+    // SHOW PRODUCT STEP
+    // ==========================================
+
+    function showProductStep(step, validateBeforeMoving = true) {
+
+      step = Number(step);
+
+      if (step < 1 || step > totalSteps || !Number.isInteger(step)) {
+        return;
+      }
+
+      // Validate all steps between current and target
+      if (validateBeforeMoving && step > currentStep) {
+
+        for (let i = currentStep; i < step; i++) {
+
+          if (!validateStep(i)) {
+            return;
+          }
+
+        }
+
+      }
+
+      currentStep = step;
+
+
+      // SHOW ACTIVE PANEL
+      stepPanels.forEach(panel => {
+
+        const panelStep = Number(panel.dataset.step);
+
+        panel.classList.toggle(
+          'hidden',
+          panelStep !== currentStep
+        );
+
+      });
+
+
+      // UPDATE STEP HEADER
+      stepButtons.forEach(button => {
+
+        const buttonStep = Number(button.dataset.stepTarget);
+
+        const number = button.querySelector('.step-number');
+        const label = button.querySelector('.step-label');
+
+        button.classList.remove(
+          'bg-orange-100',
+          'border-orange-300',
+          'bg-green-50',
+          'border-green-400',
+          'bg-white',
+          'border-gray-200'
+        );
+
+        number?.classList.remove(
+          'bg-orange-400',
+          'bg-green-500',
+          'bg-gray-100',
+          'text-white',
+          'text-gray-600'
+        );
+
+        label?.classList.remove(
+          'text-orange-700',
+          'text-green-700',
+          'text-gray-700'
+        );
+
+        if (buttonStep === currentStep) {
+
+          button.classList.add(
+            'bg-orange-100',
+            'border-orange-300'
+          );
+
+          number?.classList.add(
+            'bg-orange-400',
+            'text-white'
+          );
+
+          label?.classList.add('text-orange-700');
+
+        } else if (buttonStep < currentStep) {
+
+          button.classList.add(
+            'bg-green-50',
+            'border-green-400'
+          );
+
+          number?.classList.add(
+            'bg-green-500',
+            'text-white'
+          );
+
+          label?.classList.add('text-green-700');
+
+        } else {
+
+          button.classList.add(
+            'bg-white',
+            'border-gray-200'
+          );
+
+          number?.classList.add(
+            'bg-gray-100',
+            'text-gray-600'
+          );
+
+          label?.classList.add('text-gray-700');
+
+        }
+
+      });
+
+
+      // UPDATE CONNECTING LINES
+      document.querySelectorAll('.step-connector').forEach((line, index) => {
+
+        line.classList.toggle(
+          'bg-green-500',
+          index + 1 < currentStep
+        );
+
+        line.classList.toggle(
+          'bg-gray-300',
+          index + 1 >= currentStep
+        );
+
+      });
+
+
+      // UPDATE PROGRESS
+      const percentage = Math.round(
+        (currentStep / totalSteps) * 100
+      );
+
+      if (progressBar) {
+        progressBar.style.width = percentage + '%';
+      }
+
+      if (stepLabel) {
+        stepLabel.textContent =
+          `Step ${currentStep} of ${totalSteps}: ${stepNames[currentStep]}`;
+      }
+
+      if (percentageLabel) {
+        percentageLabel.textContent = percentage + '%';
+      }
+
+
+      // UPDATE NAVIGATION BUTTONS
+      if (previousButton) {
+
+        previousButton.disabled = currentStep === 1;
+
+        previousButton.classList.toggle(
+          'opacity-50',
+          currentStep === 1
+        );
+
+        previousButton.classList.toggle(
+          'cursor-not-allowed',
+          currentStep === 1
+        );
+
+      }
+
+      if (nextButton) {
+        nextButton.classList.toggle(
+          'hidden',
+          currentStep === totalSteps
+        );
+      }
+
+      if (submitButton) {
+
+        submitButton.classList.toggle(
+          'hidden',
+          currentStep !== totalSteps
+        );
+
+      }
+
+
+      // REFRESH STEP PREVIEWS
+      if (currentStep === 2) {
+        window.updateProductVariations?.();
+      }
+
+      if (currentStep === 3) {
+        window.updateProductPricing?.();
+      }
+
+      if (currentStep === 4) {
+        window.updateProductImages?.();
+      }
+
+      if (currentStep === 7) {
+        window.updateProductReview?.();
+      }
+
+
+      // SCROLL TO TOP
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+
+    }
+
+
+    // ==========================================
+    // STEP HEADER CLICK
+    // ==========================================
+
+    stepButtons.forEach(button => {
+
+      button.addEventListener('click', function() {
+
+        const targetStep = Number(this.dataset.stepTarget);
+
+        showProductStep(targetStep);
+
+      });
+
+    });
+
+
+    // ==========================================
+    // NEXT BUTTON
+    // ==========================================
+
+    nextButton?.addEventListener('click', function() {
+
+      showProductStep(currentStep + 1);
+
+    });
+
+
+    // ==========================================
+    // PREVIOUS BUTTON
+    // ==========================================
+
+    previousButton?.addEventListener('click', function() {
+
+      showProductStep(currentStep - 1, false);
+
+    });
+
+
+    // ==========================================
+    // FINAL FORM VALIDATION
+    // ==========================================
+
+    productForm?.addEventListener('submit', function(event) {
+
+      syncEditors();
+
+      for (let step = 1; step <= totalSteps; step++) {
+
+        if (!validateStep(step)) {
+
+          event.preventDefault();
+
+          showProductStep(step, false);
+
+          setTimeout(() => {
+
+            const panel = document.querySelector(
+              `.step-panel[data-step="${step}"]`
+            );
+
+            const invalidField = panel?.querySelector(
+              'input:invalid, select:invalid, textarea:invalid'
+            );
+
+            invalidField?.reportValidity();
+            invalidField?.focus();
+
+          }, 150);
+
+          return;
+
+        }
+
+      }
+
+    });
+
+
+    // ==========================================
+    // INITIALIZE WIZARD
+    // ==========================================
+
+    showProductStep(1, false);
+
+
+    // GLOBAL FUNCTIONS
+    window.showProductStep = showProductStep;
+    window.validateProductStep = validateStep;
+
+  });
+
+
+  // ==========================================
+  // BLADE ROUTES
+  // ==========================================
 </script>
-<script src="{{ asset('assets/js/product.js') }}" type="module"></script>
 @endsection

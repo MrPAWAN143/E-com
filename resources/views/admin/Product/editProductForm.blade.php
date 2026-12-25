@@ -6,7 +6,7 @@
 <section class="container bg-white dark:bg-gray-900 px-4 py-8 mx-auto ">
     <div class="mb-6 flex justify-between items-center">
         <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Edit Product</h2>
-        <a href="{{route('product-list')}}" class="inline-flex items-center text-blue-600 dark:text-blue-500 hover:underline font-medium">
+        <a href="{{route('admin.products.index')}}" class="inline-flex items-center text-blue-600 dark:text-blue-500 hover:underline font-medium">
             Product List
             <svg class="w-4 h-4 ml-2 rtl:rotate-180" fill="none" viewBox="0 0 14 10">
                 <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -127,9 +127,9 @@
 @section('javascript')
 <script type="module">
     window.url = {
-        addProduct: "{{ route('admin.addProduct') }}",
-        productList: "{{ route('product-list') }}",
-        updateProduct: "{{ route('update-product', $product->id) }}",
+        addProduct: "{{ route('admin.products.store') }}",
+        productList: "{{ route('admin.products.index') }}",
+        updateProduct: "{{ route('admin.products.update', $product->id) }}",
 
     };
     CKEDITOR.replace('ckeditor');

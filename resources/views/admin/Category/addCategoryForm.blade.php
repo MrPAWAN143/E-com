@@ -1,6 +1,6 @@
 @extends('admin.layouts.app')
 
-@section('title' , "Product List" )
+@section('title' , "Add Category" )
 
 @section('showForm')
 <section class="container bg-white">
@@ -40,64 +40,11 @@
             <input type="hidden" name="status" id="status" value="draft">
             <input type="hidden" name="id" id="categoryId" value=""> {{-- filled after first draft save --}}
 
-            {{-- STEP 1: Basic info --}}
-            <div class="step-panel grid gap-4 sm:grid-cols-2 sm:gap-6" data-step="1">
-                <div class="w-full">
-                    <label for="name" class="block mb-2 text-sm font-medium text-gray-900">Category Name <span class="text-red-600">*</span></label>
-                    <input type="text" name="name" id="name" class="border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5" placeholder="Type category name" required>
-                    <p class="err hidden mt-1 text-xs text-red-600" data-for="name">Category name is required.</p>
-                </div>
-                <div class="w-full">
-                    <label for="slug" class="block mb-2 text-sm font-medium text-gray-900">Slug</label>
-                    <input type="text" name="slug" id="slug" class="border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5" placeholder="Slug">
-                </div>
-            </div>
-
-            {{-- STEP 2: Description --}}
-            <div class="step-panel hidden" data-step="2">
-                <label for="ckeditor" class="block mb-2 text-sm font-medium text-gray-900">Description</label>
-                <textarea id="ckeditor" name="description" rows="8" class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border" placeholder="Your description here"></textarea>
-            </div>
-
-            {{-- STEP 3: Image --}}
-            <div class="step-panel hidden" data-step="3">
-                <div class="flex items-center justify-center w-full">
-                    <label for="dropzone-file" class="flex flex-col items-center justify-center w-full h-40 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer">
-                        <div class="flex flex-col items-center justify-center pt-5 pb-6">
-                            <svg class="w-8 h-8 mb-4 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 16">
-                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2" />
-                            </svg>
-                            <p class="mb-2 text-sm text-gray-500"><span class="font-semibold">Click to upload</span> or drag and drop</p>
-                            <p class="text-xs text-gray-500">PNG, JPG, WEBP</p>
-                            <p id="fileName" class="mt-2 text-xs font-medium text-blue-600"></p>
-                        </div>
-                        <input id="dropzone-file" name="image" type="file" accept=".png,.jpg,.jpeg,.webp" class="hidden" />
-                    </label>
-                </div>
-                <img id="imagePreview" class="hidden mt-4 h-32 rounded-lg border border-gray-200 object-cover" alt="Image preview">
-            </div>
-
-            {{-- STEP 4: SEO --}}
-            <div class="step-panel hidden grid gap-4 sm:grid-cols-2 sm:gap-6" data-step="4">
-                <div class="w-full">
-                    <label for="meta_title" class="block mb-2 text-sm font-medium text-gray-900">Meta Title</label>
-                    <input type="text" name="meta_title" id="meta_title" class="border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5" placeholder="Meta Title">
-                </div>
-                <div class="w-full">
-                    <label for="meta_keywords" class="block mb-2 text-sm font-medium text-gray-900">Meta Keyword</label>
-                    <input type="text" name="meta_keywords" id="meta_keywords" class="border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5" placeholder="Meta Keywords">
-                </div>
-                <div class="w-full sm:col-span-2">
-                    <label for="meta_description" class="block mb-2 text-sm font-medium text-gray-900">Meta Description</label>
-                    <input type="text" name="meta_description" id="meta_description" class="border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5" placeholder="Meta Description">
-                </div>
-            </div>
-
-            {{-- STEP 5: Review --}}
-            <div class="step-panel hidden" data-step="5">
-                <p class="mb-3 text-sm text-gray-500">Check the details below. Use Publish to make the category live, or Save as Draft to keep it hidden.</p>
-                <dl id="reviewList" class="divide-y divide-gray-200 border border-gray-200 rounded-lg text-sm"></dl>
-            </div>
+            @include('admin.Category.Froms.step_1')
+            @include('admin.Category.Froms.step_2')
+            @include('admin.Category.Froms.step_3')
+            @include('admin.Category.Froms.step_4')
+            @include('admin.Category.Froms.step_5')
 
             {{-- Message area --}}
             <p id="formMsg" class="hidden mt-4 text-sm rounded-lg px-3 py-2" role="status"></p>
@@ -130,7 +77,27 @@
 
 @section('javascript')
 <script type="module">
-    // CKEDITOR.replace('ckeditor');
+    CKEDITOR.replace('description', {
+        height: 150,
+        toolbar: [{
+                name: 'styles',
+                items: ['Format']
+            },
+            {
+                name: 'basicstyles',
+                items: ['Bold', 'Italic', 'Underline']
+            },
+            {
+                name: 'links',
+                items: ['Link']
+            },
+            {
+                name: 'paragraph',
+                items: ['NumberedList', 'BulletedList']
+            }
+        ],
+        format_tags: 'p;h2;h3;h4'
+    });
 
     $('.addCategory').on('submit', function(e) {
         e.preventDefault()
@@ -215,8 +182,7 @@
 
                 dot.className = 'step-dot flex items-center justify-center w-8 h-8 rounded-full border-2 shrink-0 ' +
                     (active ? 'border-blue-700 bg-blue-700 text-white' :
-                        done ? 'border-blue-700 text-blue-700' :
-                        'border-gray-300 text-gray-500');
+                        done ? 'border-blue-700 text-blue-700' : 'border-gray-300 text-gray-500');
                 dot.textContent = done ? '✓' : n;
                 li.querySelector('.step-btn').classList.toggle('text-blue-700', active || done);
                 if (line) line.className = 'step-line flex-1 h-0.5 mx-3 ' + (done ? 'bg-blue-700' : 'bg-gray-300');
@@ -236,7 +202,7 @@
             const name = form.name;
             const bad = !name.value.trim();
             name.classList.toggle('border-red-500', bad);
-            form.querySelector('.err[data-for="name"]').classList.toggle('hidden', !bad);
+            form.querySelector('.err[data-for="name" ]').classList.toggle('hidden', !bad);
             if (bad) {
                 show(1);
                 name.focus();
@@ -296,9 +262,9 @@
             ];
             document.getElementById('reviewList').innerHTML = rows.map(([k, v]) =>
                 `<div class="flex gap-4 px-4 py-2">
-                <dt class="w-40 shrink-0 font-medium text-gray-900">${k}</dt>
-                <dd class="text-gray-600 break-words">${v ? escapeHtml(v) : '<span class="text-gray-400">Not set</span>'}</dd>
-             </div>`).join('');
+        <dt class="w-40 shrink-0 font-medium text-gray-900">${k}</dt>
+        <dd class="text-gray-600 break-words">${v ? escapeHtml(v) : '<span class="text-gray-400">Not set</span>'}</dd>
+    </div>`).join('');
         }
         const stripHtml = s => {
             const d = document.createElement('div');
@@ -314,7 +280,7 @@
         } [c]));
 
         // ---------- CKEditor sync ----------
-        // If you create the editor like: ClassicEditor.create(...).then(e => window.categoryEditor = e)
+        // If you create the editor like: ClassicEditor.create(...).then(e=> window.categoryEditor = e)
         function syncEditor() {
             if (window.categoryEditor && window.categoryEditor.updateSourceElement) {
                 window.categoryEditor.updateSourceElement();
