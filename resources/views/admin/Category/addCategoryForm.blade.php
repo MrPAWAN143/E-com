@@ -235,18 +235,18 @@
         });
 
         // ---------- Image preview ----------
-        const fileInp = document.getElementById('dropzone-file');
-        fileInp.addEventListener('change', () => {
-            const f = fileInp.files[0];
-            document.getElementById('fileName').textContent = f ? f.name : '';
-            const img = document.getElementById('imagePreview');
-            if (f) {
-                img.src = URL.createObjectURL(f);
-                img.classList.remove('hidden');
-            } else {
-                img.classList.add('hidden');
-            }
-        });
+        // const fileInp = document.getElementById('dropzone-file');
+        // fileInp.addEventListener('change', () => {
+        //     const f = fileInp.files[0];
+        //     document.getElementById('fileName').textContent = f ? f.name : '';
+        //     const img = document.getElementById('imagePreview');
+        //     if (f) {
+        //         img.src = URL.createObjectURL(f);
+        //         img.classList.remove('hidden');
+        //     } else {
+        //         img.classList.add('hidden');
+        //     }
+        // });
 
         // ---------- Review ----------
         function buildReview() {

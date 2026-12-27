@@ -32,6 +32,7 @@
                         required
                         class="border border-gray-300 text-gray-900 text-sm rounded-lg focus:outline-orange-300 block w-full p-2.5">
                         <option value="">Select Product Category</option>
+                        <option value="Electronics">Electronics</option>
 
                         {{-- Load categories from database --}}
 
@@ -79,6 +80,7 @@
                             required
                             class="border border-gray-300 text-gray-900 text-sm rounded-lg focus:outline-orange-300 block w-full p-2.5">
                             <option value="">Select Brand</option>
+                            <option value="1">Apple</option>
 
                         </select>
 
@@ -129,18 +131,10 @@
 
                     <div>
                         <label class="block mb-1 text-sm font-bold text-gray-900">
-                            Product ID (GTIN / UPC / EAN)
+                            Product ID
                         </label>
 
                         <div class="flex gap-2">
-                            <select name="product_id_type"
-                                class="w-28 shrink-0 border border-gray-300 text-gray-900 text-sm rounded-lg focus:outline-orange-300 p-2.5">
-                                <option value="EAN">EAN</option>
-                                <option value="UPC">UPC</option>
-                                <option value="GTIN">GTIN</option>
-                                <option value="ISBN">ISBN</option>
-                            </select>
-
                             <input type="text"
                                 name="product_id"
                                 id="product_id"
@@ -156,7 +150,7 @@
                                 value="1"
                                 class="w-4 h-4 accent-orange-500">
                             <span class="text-xs text-gray-700">
-                                I don't have a product ID (GTIN / UPC / EAN)
+                                I don't have a product ID 
                             </span>
                         </label>
                     </div>
@@ -469,7 +463,7 @@
             </div>
 
             <p class="text-xs text-gray-500 mt-4 border-t border-gray-200 pt-3">
-                Listing health is an indicative completion score, not an Amazon score.
+                Listing health is an indicative completion score, not an zil connection score.
             </p>
         </div>
 
@@ -531,239 +525,3 @@
 
 </div>
 
-@section('javascript')
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-
-        const productName = document.getElementById('product_name');
-        const shortName = document.getElementById('short_name');
-        const sku = document.getElementById('product_sku');
-        const brand = document.getElementById('product_brand_id');
-        const category = document.getElementById('product_category_id');
-        const description = document.getElementById('product_description');
-
-        const setText = (id, value, fallback = 'Not added') => {
-            const element = document.getElementById(id);
-            if (element) element.textContent = value || fallback;
-        };
-
-        // PRODUCT TITLE COUNTER
-        productName?.addEventListener('input', function() {
-            setText('productTitleCount', `${this.value.length} / 200`, '0 / 200');
-            setText('previewProductName', this.value, 'Your product name will appear here.');
-            updateHealth();
-        });
-
-        // SHORT NAME PREVIEW
-        shortName?.addEventListener('input', function() {
-            if (!productName?.value) {
-                setText('previewProductName', this.value, 'Your product name will appear here.');
-            }
-        });
-
-        // BRAND PREVIEW
-        brand?.addEventListener('change', function() {
-            setText(
-                'previewBrand',
-                this.selectedOptions[0]?.text,
-                'Brand Name'
-            );
-            updateHealth();
-        });
-
-        // CATEGORY PREVIEW
-        category?.addEventListener('change', function() {
-            setText(
-                'previewCategory',
-                this.selectedOptions[0]?.text,
-                'Not selected'
-            );
-            updateHealth();
-        });
-
-        // SKU PREVIEW
-        sku?.addEventListener('input', function() {
-            setText('previewSku', this.value);
-            updateHealth();
-        });
-
-        // PRODUCT ID CHECKBOX
-        const noProductId = document.getElementById('has_no_product_id');
-        const productId = document.getElementById('product_id');
-
-        noProductId?.addEventListener('change', function() {
-            if (productId) {
-                productId.disabled = this.checked;
-                productId.value = this.checked ? '' : productId.value;
-                productId.classList.toggle('bg-gray-100', this.checked);
-            }
-        });
-
-        // BULLET POINTS
-        const bulletContainer = document.getElementById('bulletPointsContainer');
-        const addBulletButton = document.getElementById('addBulletPoint');
-
-        function updateBulletCount() {
-            const rows = bulletContainer.querySelectorAll('.bullet-row');
-            const count = [...rows].filter(row => {
-                return row.querySelector('.bullet-input').value.trim() !== '';
-            }).length;
-
-            setText('bulletCount', `${count} / 7`);
-            addBulletButton.disabled = rows.length >= 7;
-            addBulletButton.classList.toggle('opacity-50', rows.length >= 7);
-            updateHealth();
-        }
-
-        function updateBulletCharacterCount(input) {
-            const counter = input.closest('.bullet-row')
-                ?.querySelector('.bullet-char-count');
-
-            if (counter) {
-                counter.textContent = `${input.value.length}/100`;
-            }
-        }
-
-        addBulletButton?.addEventListener('click', function() {
-            const rows = bulletContainer.querySelectorAll('.bullet-row');
-
-            if (rows.length >= 7) return;
-
-            const row = document.createElement('div');
-            row.className = 'bullet-row';
-
-            const inputRow = document.createElement('div');
-            inputRow.className = 'flex items-center gap-2';
-
-            const input = document.createElement('input');
-            input.type = 'text';
-            input.name = 'bullet_points[]';
-            input.maxLength = 100;
-            input.placeholder = 'Enter product key feature';
-            input.className = 'bullet-input flex-1 border border-gray-300 text-gray-900 text-sm rounded-lg focus:outline-orange-300 block w-full p-2';
-
-            const removeButton = document.createElement('button');
-            removeButton.type = 'button';
-            removeButton.className = 'remove-bullet text-gray-500 hover:text-red-600 shrink-0';
-            removeButton.title = 'Remove bullet point';
-            removeButton.innerHTML = `<svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-        <path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"/>
-    </svg>`;
-
-            inputRow.append(input, removeButton);
-
-            const counterWrapper = document.createElement('div');
-            counterWrapper.className = 'flex justify-end pr-7';
-
-            const counter = document.createElement('span');
-            counter.className = 'text-xs text-gray-400 bullet-char-count';
-            counter.textContent = '0/100';
-
-            counterWrapper.appendChild(counter);
-            row.append(inputRow, counterWrapper);
-            bulletContainer.appendChild(row);
-
-            if (typeof updateBulletCount === 'function') {
-                updateBulletCount();
-            }
-            input.focus();
-        });
-
-
-        bulletContainer?.addEventListener('input', function(event) {
-            if (event.target.classList.contains('bullet-input')) {
-                updateBulletCharacterCount(event.target);
-                updateBulletCount();
-            }
-        });
-
-        bulletContainer?.addEventListener('click', function(event) {
-            const button = event.target.closest('.remove-bullet');
-            if (!button) return;
-
-            const rows = bulletContainer.querySelectorAll('.bullet-row');
-
-            if (rows.length <= 1) {
-                const input = rows[0].querySelector('.bullet-input');
-                input.value = '';
-                updateBulletCharacterCount(input);
-            } else {
-                button.closest('.bullet-row').remove();
-            }
-
-            updateBulletCount();
-        });
-
-        // DESCRIPTION COUNTER
-        description?.addEventListener('input', function() {
-            setText('descriptionCount', `${this.value.length} / 2000`);
-            updateHealth();
-        });
-
-        // LISTING HEALTH
-        function updateHealth() {
-            const basicComplete = !!productName?.value.trim() &&
-                !!sku?.value.trim() &&
-                !!brand?.value &&
-                !!category?.value;
-
-            const specificationsComplete = !!document.querySelector('[name="material"]')?.value.trim() &&
-                !!document.querySelector('[name="color"]')?.value.trim();
-
-            const bulletsComplete = [...document.querySelectorAll('.bullet-input')]
-                .some(input => input.value.trim() !== '');
-
-            const descriptionComplete = !!description?.value.trim() && bulletsComplete;
-
-            const checks = [
-                ['basic', basicComplete],
-                ['specifications', specificationsComplete],
-                ['description', descriptionComplete]
-            ];
-
-            let completed = 0;
-
-            checks.forEach(([key, isComplete]) => {
-                const row = document.querySelector(`[data-health="${key}"]`);
-                const icon = row?.querySelector('.health-icon');
-
-                if (!row || !icon) return;
-
-                if (isComplete) {
-                    completed++;
-                    icon.innerHTML = '<svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m5 12 4 4L19 6"/></svg>';
-                } else {
-                    icon.innerHTML = '<svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="2"/></svg>';
-                }
-            });
-
-            const percentage = Math.round((completed / checks.length) * 100);
-            const circle = document.getElementById('healthCircle');
-
-            setText('healthPercentage', `${percentage}%`);
-
-            if (circle) {
-                const circumference = 264;
-                circle.style.strokeDashoffset =
-                    circumference - (percentage / 100) * circumference;
-            }
-        }
-
-        // SPECIFICATION INPUTS
-        document.querySelectorAll(
-            '[name="material"], [name="color"]'
-        ).forEach(input => {
-            input.addEventListener('input', updateHealth);
-        });
-
-        // INITIALIZE
-        bulletContainer?.querySelectorAll('.bullet-input').forEach(input => {
-            updateBulletCharacterCount(input);
-        });
-
-        updateBulletCount();
-        updateHealth();
-
-    });
-</script>
-@endsection
