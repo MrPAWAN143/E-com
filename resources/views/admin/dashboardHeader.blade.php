@@ -51,7 +51,7 @@
                 <!-- Trigger Button -->
                 <a href="#" id="userDropdownBtn" class="flex items-center text-gray-700 ">
                     <span class="mr-3 h-11 w-11 rounded-full overflow-hidden">
-                        <img src="{{ asset('assets/images/categories/men.jpg') }}" class="object-cover w-full h-full" alt="User">
+                        
                     </span>
                     <span class="mr-1 block text-theme-sm font-medium">{{ auth()->user()->name }}</span>
                     <svg id="dropdownArrow" class="stroke-gray-500 transition-transform duration-200" width="18" height="20" viewBox="0 0 18 20" fill="none" xmlns="http://www.w3.org/2000/svg">

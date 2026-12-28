@@ -6,20 +6,20 @@
 
         <!-- Logo -->
         <div class="text-2xl font-bold flex items-center">
-            <a href="{{ url('/admin/dashboard') }}"
-               class="flex items-center justify-center space-x-2">
+            <a href="{{ route('dashboard')}}"
+                class="flex items-center justify-center space-x-2">
                 <img src="{{ asset('assets/logo/zil_connection_logo.webp') }}"
-                     alt="logo"
-                     class="h-auto w-40 item-center">
+                    alt="logo"
+                    class="h-auto w-40 item-center">
             </a>
         </div>
 
         <!-- Search -->
         <div>
             <input type="text"
-                   id="sidebarSearch"
-                   placeholder="Search menu..."
-                   class="w-full py-2 px-3 bg-gray-100 rounded text-gray-800
+                id="sidebarSearch"
+                placeholder="Search menu..."
+                class="w-full py-2 px-3 bg-gray-100 rounded text-gray-800
                           border border-gray-300 focus:border-blue-500
                           focus:outline-none focus:ring-0">
         </div>
@@ -28,10 +28,10 @@
         <div class="sidebar-section">
             <p class="uppercase text-xs text-gray-500 mb-2">Overview</p>
 
-            <a href="{{ url('/admin/dashboard') }}"
-               class="sidebar-link block py-2 px-3 rounded
+            <a href="{{ route('dashboard')}}"
+                class="sidebar-link block py-2 px-3 rounded
                {{ request()->is('admin/dashboard') ? 'bg-gradient-to-r from-blue-800 to-blue-900 text-white' : 'hover:bg-gray-100 text-gray-700' }}">
-                <span>📊 Dashboard</span>
+                <span>Dashboard</span>
             </a>
         </div>
 
@@ -44,61 +44,54 @@
             <!-- Products -->
             <div>
                 <button type="button"
-                        class="w-full flex items-center justify-between px-3 py-2
+                    class="w-full flex items-center justify-between px-3 py-2
                                hover:bg-gray-100 rounded toggle-group"
-                        data-target="#productMenu">
+                    data-target="#productMenu">
 
-                    <span>📦 Products</span>
+                    <span>Products</span>
 
                     <svg class="w-4 h-4 transition-transform transform"
-                         xmlns="http://www.w3.org/2000/svg"
-                         fill="none" viewBox="0 0 24 24"
-                         stroke="currentColor">
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
                         <path stroke-linecap="round"
-                              stroke-linejoin="round"
-                              stroke-width="2"
-                              d="M19 9l-7 7-7-7"/>
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M19 9l-7 7-7-7" />
                     </svg>
                 </button>
 
                 <div id="productMenu" class="ml-4 mt-1 hidden space-y-1">
-                    <a href="{{ url('/admin/products') }}" class="sidebar-link block py-1 text-sm hover:underline">All Products</a>
-                    <a href="{{ url('/admin/products/create') }}" class="sidebar-link block py-1 text-sm hover:underline">Add New Product</a>
-                    <a href="{{ url('/admin/products/featured') }}" class="sidebar-link block py-1 text-sm hover:underline">Featured Products</a>
-                    <a href="{{ url('/admin/products/reviews') }}" class="sidebar-link block py-1 text-sm hover:underline">Product Reviews</a>
-                    <a href="{{ url('/admin/products/trash') }}" class="sidebar-link block py-1 text-sm hover:underline">Deleted Products</a>
-                    <a href="{{ url('/admin/products/import-export') }}" class="sidebar-link block py-1 text-sm hover:underline">Import / Export</a>
+                    <a href="{{ route('admin.products.index') }}" class="sidebar-link block py-1 text-sm hover:underline">All Products</a>
+                    <a href="{{ route('admin.products.create') }}" class="sidebar-link block py-1 text-sm hover:underline">Add New Product</a>
+                    <a href="#" class="sidebar-link block py-1 text-sm hover:underline">Featured Products</a>
+                    <a href="#" class="sidebar-link block py-1 text-sm hover:underline">Product Reviews</a>
+                    <a href="#" class="sidebar-link block py-1 text-sm hover:underline">Deleted Products</a>
+                    <a href="#" class="sidebar-link block py-1 text-sm hover:underline">Import / Export</a>
                 </div>
             </div>
 
 
             <!-- Categories -->
             <div>
-                <button type="button"
-                        class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group"
-                        data-target="#categoryMenu">
+                <button type="button" class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group" data-target="#categoryMenu">
 
-                    <span>📂 Categories & Brands</span>
+                    <span>Categories & Brands</span>
 
-                    <svg class="w-4 h-4 transition-transform transform"
-                         xmlns="http://www.w3.org/2000/svg"
-                         fill="none" viewBox="0 0 24 24"
-                         stroke="currentColor">
+                    <svg class="w-4 h-4 transition-transform transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round"
-                              stroke-linejoin="round"
-                              stroke-width="2"
-                              d="M19 9l-7 7-7-7"/>
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M19 9l-7 7-7-7" />
                     </svg>
                 </button>
 
                 <div id="categoryMenu" class="ml-4 mt-1 hidden space-y-1">
-                    <a href="{{ route('super_admin.categories.index') }}" class="block py-1 text-sm hover:underline">All Categories</a>
-                    <a href="{{ url('/category-list') }}" class="block py-1 text-sm hover:underline">All Sub Categories</a>
+                    <a href="{{ route('super_admin.categories.index') }}" class="block py-1 text-sm hover:underline">Categories</a>
                     <a href="{{ route('super_admin.category.create') }}" class="block py-1 text-sm hover:underline">Add Category</a>
-                    <a href="{{ url('/super_admin.add_SubCategory') }}" class="block py-1 text-sm hover:underline">Add Sub Categories</a>
-                    <a href="{{ url('/super_admin.add_SubCategory') }}" class="block py-1 text-sm hover:underline">Sub Categories</a>
-                    <a href="{{ url('/admin/brands') }}" class="block py-1 text-sm hover:underline">All Brands</a>
-                    <a href="{{ url('/admin/attributes') }}" class="block py-1 text-sm hover:underline">Attributes</a>
+                    <a href="{{ route('super_admin.subcategories.index') }}" class="block py-1 text-sm hover:underline">Sub Categories</a>
+                    <a href="{{ route('super_admin.subcategories.create') }}" class="block py-1 text-sm hover:underline">Add Sub Category</a>
+                    <a href="{{ route('admin.brands.index') }}" class="block py-1 text-sm hover:underline">All Brands</a>
                 </div>
             </div>
 
@@ -106,19 +99,19 @@
             <!-- Inventory -->
             <div>
                 <button type="button"
-                        class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group"
-                        data-target="#inventoryMenu">
+                    class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group"
+                    data-target="#inventoryMenu">
 
-                    <span>🏬 Inventory</span>
+                    <span>Inventory</span>
 
                     <svg class="w-4 h-4 transition-transform transform"
-                         xmlns="http://www.w3.org/2000/svg"
-                         fill="none" viewBox="0 0 24 24"
-                         stroke="currentColor">
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
                         <path stroke-linecap="round"
-                              stroke-linejoin="round"
-                              stroke-width="2"
-                              d="M19 9l-7 7-7-7"/>
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M19 9l-7 7-7-7" />
                     </svg>
                 </button>
 
@@ -143,19 +136,19 @@
             <!-- Orders -->
             <div>
                 <button type="button"
-                        class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group"
-                        data-target="#orderMenu">
+                    class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group"
+                    data-target="#orderMenu">
 
-                    <span>🛒 Orders</span>
+                    <span>Orders</span>
 
                     <svg class="w-4 h-4 transition-transform transform"
-                         xmlns="http://www.w3.org/2000/svg"
-                         fill="none" viewBox="0 0 24 24"
-                         stroke="currentColor">
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
                         <path stroke-linecap="round"
-                              stroke-linejoin="round"
-                              stroke-width="2"
-                              d="M19 9l-7 7-7-7"/>
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M19 9l-7 7-7-7" />
                     </svg>
                 </button>
 
@@ -177,19 +170,19 @@
             <!-- Payments -->
             <div>
                 <button type="button"
-                        class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group"
-                        data-target="#paymentMenu">
+                    class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group"
+                    data-target="#paymentMenu">
 
-                    <span>💳 Payments</span>
+                    <span>Payments</span>
 
                     <svg class="w-4 h-4 transition-transform transform"
-                         xmlns="http://www.w3.org/2000/svg"
-                         fill="none" viewBox="0 0 24 24"
-                         stroke="currentColor">
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
                         <path stroke-linecap="round"
-                              stroke-linejoin="round"
-                              stroke-width="2"
-                              d="M19 9l-7 7-7-7"/>
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M19 9l-7 7-7-7" />
                     </svg>
                 </button>
 
@@ -207,19 +200,19 @@
             <!-- Shipping -->
             <div>
                 <button type="button"
-                        class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group"
-                        data-target="#shippingMenu">
+                    class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group"
+                    data-target="#shippingMenu">
 
-                    <span>🚚 Shipping & Delivery</span>
+                    <span>Shipping & Delivery</span>
 
                     <svg class="w-4 h-4 transition-transform transform"
-                         xmlns="http://www.w3.org/2000/svg"
-                         fill="none" viewBox="0 0 24 24"
-                         stroke="currentColor">
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
                         <path stroke-linecap="round"
-                              stroke-linejoin="round"
-                              stroke-width="2"
-                              d="M19 9l-7 7-7-7"/>
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M19 9l-7 7-7-7" />
                     </svg>
                 </button>
 
@@ -238,19 +231,19 @@
             <!-- Returns -->
             <div>
                 <button type="button"
-                        class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group"
-                        data-target="#returnMenu">
+                    class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group"
+                    data-target="#returnMenu">
 
-                    <span>🔄 Returns & Refunds</span>
+                    <span>Returns & Refunds</span>
 
                     <svg class="w-4 h-4 transition-transform transform"
-                         xmlns="http://www.w3.org/2000/svg"
-                         fill="none" viewBox="0 0 24 24"
-                         stroke="currentColor">
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
                         <path stroke-linecap="round"
-                              stroke-linejoin="round"
-                              stroke-width="2"
-                              d="M19 9l-7 7-7-7"/>
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M19 9l-7 7-7-7" />
                     </svg>
                 </button>
 
@@ -274,19 +267,19 @@
 
             <div>
                 <button type="button"
-                        class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group"
-                        data-target="#customerMenu">
+                    class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group"
+                    data-target="#customerMenu">
 
-                    <span>👥 Customer Management</span>
+                    <span>Customer Management</span>
 
                     <svg class="w-4 h-4 transition-transform transform"
-                         xmlns="http://www.w3.org/2000/svg"
-                         fill="none" viewBox="0 0 24 24"
-                         stroke="currentColor">
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
                         <path stroke-linecap="round"
-                              stroke-linejoin="round"
-                              stroke-width="2"
-                              d="M19 9l-7 7-7-7"/>
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M19 9l-7 7-7-7" />
                     </svg>
                 </button>
 
@@ -311,19 +304,19 @@
 
             <div>
                 <button type="button"
-                        class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group"
-                        data-target="#marketingMenu">
+                    class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group"
+                    data-target="#marketingMenu">
 
-                    <span>🏷️ Promotions & Marketing</span>
+                    <span>Promotions & Marketing</span>
 
                     <svg class="w-4 h-4 transition-transform transform"
-                         xmlns="http://www.w3.org/2000/svg"
-                         fill="none" viewBox="0 0 24 24"
-                         stroke="currentColor">
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
                         <path stroke-linecap="round"
-                              stroke-linejoin="round"
-                              stroke-width="2"
-                              d="M19 9l-7 7-7-7"/>
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M19 9l-7 7-7-7" />
                     </svg>
                 </button>
 
@@ -351,19 +344,19 @@
             <!-- Website Content -->
             <div>
                 <button type="button"
-                        class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group"
-                        data-target="#websiteMenu">
+                    class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group"
+                    data-target="#websiteMenu">
 
-                    <span>🌐 Website Management</span>
+                    <span>Website Management</span>
 
                     <svg class="w-4 h-4 transition-transform transform"
-                         xmlns="http://www.w3.org/2000/svg"
-                         fill="none" viewBox="0 0 24 24"
-                         stroke="currentColor">
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
                         <path stroke-linecap="round"
-                              stroke-linejoin="round"
-                              stroke-width="2"
-                              d="M19 9l-7 7-7-7"/>
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M19 9l-7 7-7-7" />
                     </svg>
                 </button>
 
@@ -382,19 +375,19 @@
             <!-- Pages & Blog -->
             <div>
                 <button type="button"
-                        class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group"
-                        data-target="#contentMenu">
+                    class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group"
+                    data-target="#contentMenu">
 
-                    <span>📄 Pages & Blog</span>
+                    <span>Pages & Blog</span>
 
                     <svg class="w-4 h-4 transition-transform transform"
-                         xmlns="http://www.w3.org/2000/svg"
-                         fill="none" viewBox="0 0 24 24"
-                         stroke="currentColor">
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
                         <path stroke-linecap="round"
-                              stroke-linejoin="round"
-                              stroke-width="2"
-                              d="M19 9l-7 7-7-7"/>
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M19 9l-7 7-7-7" />
                     </svg>
                 </button>
 
@@ -412,19 +405,19 @@
             <!-- SEO -->
             <div>
                 <button type="button"
-                        class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group"
-                        data-target="#seoMenu">
+                    class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group"
+                    data-target="#seoMenu">
 
-                    <span>🔍 SEO Management</span>
+                    <span>SEO Management</span>
 
                     <svg class="w-4 h-4 transition-transform transform"
-                         xmlns="http://www.w3.org/2000/svg"
-                         fill="none" viewBox="0 0 24 24"
-                         stroke="currentColor">
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
                         <path stroke-linecap="round"
-                              stroke-linejoin="round"
-                              stroke-width="2"
-                              d="M19 9l-7 7-7-7"/>
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M19 9l-7 7-7-7" />
                     </svg>
                 </button>
 
@@ -449,19 +442,19 @@
 
             <div>
                 <button type="button"
-                        class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group"
-                        data-target="#supportMenu">
+                    class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group"
+                    data-target="#supportMenu">
 
-                    <span>🎧 Customer Support</span>
+                    <span>Customer Support</span>
 
                     <svg class="w-4 h-4 transition-transform transform"
-                         xmlns="http://www.w3.org/2000/svg"
-                         fill="none" viewBox="0 0 24 24"
-                         stroke="currentColor">
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
                         <path stroke-linecap="round"
-                              stroke-linejoin="round"
-                              stroke-width="2"
-                              d="M19 9l-7 7-7-7"/>
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M19 9l-7 7-7-7" />
                     </svg>
                 </button>
 
@@ -477,8 +470,8 @@
 
             <!-- Notifications -->
             <a href="{{ url('/admin/notifications') }}"
-               class="block py-2 px-3 rounded hover:bg-gray-100 text-gray-700">
-                🔔 Notifications
+                class="block py-2 px-3 rounded hover:bg-gray-100 text-gray-700">
+                Notifications
             </a>
 
         </div>
@@ -491,19 +484,19 @@
 
             <div>
                 <button type="button"
-                        class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group"
-                        data-target="#reportsMenu">
+                    class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group"
+                    data-target="#reportsMenu">
 
-                    <span>📈 Reports & Analytics</span>
+                    <span>Reports & Analytics</span>
 
                     <svg class="w-4 h-4 transition-transform transform"
-                         xmlns="http://www.w3.org/2000/svg"
-                         fill="none" viewBox="0 0 24 24"
-                         stroke="currentColor">
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
                         <path stroke-linecap="round"
-                              stroke-linejoin="round"
-                              stroke-width="2"
-                              d="M19 9l-7 7-7-7"/>
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M19 9l-7 7-7-7" />
                     </svg>
                 </button>
 
@@ -532,19 +525,19 @@
             <!-- Admin Management -->
             <div>
                 <button type="button"
-                        class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group"
-                        data-target="#adminManagementMenu">
+                    class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group"
+                    data-target="#adminManagementMenu">
 
-                    <span>👨‍💼 Admin & Staff</span>
+                    <span>Admin & Staff</span>
 
                     <svg class="w-4 h-4 transition-transform transform"
-                         xmlns="http://www.w3.org/2000/svg"
-                         fill="none" viewBox="0 0 24 24"
-                         stroke="currentColor">
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
                         <path stroke-linecap="round"
-                              stroke-linejoin="round"
-                              stroke-width="2"
-                              d="M19 9l-7 7-7-7"/>
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M19 9l-7 7-7-7" />
                     </svg>
                 </button>
 
@@ -562,19 +555,19 @@
             <!-- Roles -->
             <div>
                 <button type="button"
-                        class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group"
-                        data-target="#rolesMenu">
+                    class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group"
+                    data-target="#rolesMenu">
 
-                    <span>🔐 Roles & Permissions</span>
+                    <span>Roles & Permissions</span>
 
                     <svg class="w-4 h-4 transition-transform transform"
-                         xmlns="http://www.w3.org/2000/svg"
-                         fill="none" viewBox="0 0 24 24"
-                         stroke="currentColor">
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
                         <path stroke-linecap="round"
-                              stroke-linejoin="round"
-                              stroke-width="2"
-                              d="M19 9l-7 7-7-7"/>
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M19 9l-7 7-7-7" />
                     </svg>
                 </button>
 
@@ -600,19 +593,19 @@
 
             <div>
                 <button type="button"
-                        class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group"
-                        data-target="#settingsMenu">
+                    class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group"
+                    data-target="#settingsMenu">
 
-                    <span>⚙️ Website Settings</span>
+                    <span>Website Settings</span>
 
                     <svg class="w-4 h-4 transition-transform transform"
-                         xmlns="http://www.w3.org/2000/svg"
-                         fill="none" viewBox="0 0 24 24"
-                         stroke="currentColor">
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
                         <path stroke-linecap="round"
-                              stroke-linejoin="round"
-                              stroke-width="2"
-                              d="M19 9l-7 7-7-7"/>
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M19 9l-7 7-7-7" />
                     </svg>
                 </button>
 
@@ -632,19 +625,19 @@
             <!-- Security -->
             <div>
                 <button type="button"
-                        class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group"
-                        data-target="#securityMenu">
+                    class="w-full flex items-center justify-between px-3 py-2 hover:bg-gray-100 rounded toggle-group"
+                    data-target="#securityMenu">
 
-                    <span>🛡️ Security & Logs</span>
+                    <span>Security & Logs</span>
 
                     <svg class="w-4 h-4 transition-transform transform"
-                         xmlns="http://www.w3.org/2000/svg"
-                         fill="none" viewBox="0 0 24 24"
-                         stroke="currentColor">
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
                         <path stroke-linecap="round"
-                              stroke-linejoin="round"
-                              stroke-width="2"
-                              d="M19 9l-7 7-7-7"/>
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M19 9l-7 7-7-7" />
                     </svg>
                 </button>
 
@@ -668,15 +661,15 @@
             <p class="uppercase text-xs text-gray-500 mb-2">Account</p>
 
             <a href="{{ url('/admin/profile') }}"
-               class="block py-2 px-3 rounded hover:bg-gray-100 text-gray-700">
-                👤 My Profile
+                class="block py-2 px-3 rounded hover:bg-gray-100 text-gray-700">
+                My Profile
             </a>
 
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit"
-                        class="w-full text-left block py-2 px-3 rounded hover:bg-red-50 text-red-600">
-                    🚪 Logout
+                    class="w-full text-left block py-2 px-3 rounded hover:bg-red-50 text-red-600">
+                    Logout
                 </button>
             </form>
 

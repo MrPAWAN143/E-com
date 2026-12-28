@@ -162,7 +162,7 @@ $('#discount_price').on('input', function () {
                         $('.container').show();
                         $('.loaderBtn').hide();
 
-                        window.location = "{{ route('product-list') }}";
+                        window.location = "{{ route('admin.products.index') }}";
                     } else if (response.status == 'Error') {
                         $('#messageTitle').text(titile).addClass('text-red-500').removeClass('text-green-500');
                         $('#messageContent').text(message);
