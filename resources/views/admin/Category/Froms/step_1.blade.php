@@ -109,32 +109,7 @@
                     </p>
                 </div>
 
-                {{-- Category Type --}}
-                <div>
-                    <label class="block mb-3 text-md font-bold text-gray-900">
-                        Category Type <span class="text-red-800">*</span>
-                    </label>
-
-                    <div class="space-y-3">
-                        <label class="flex items-center gap-2 text-sm text-gray-700 cursor-pointer">
-                            <input type="radio" name="category_type" value="physical" checked
-                                class="w-4 h-4 text-orange-600 focus:ring-orange-500">
-                            Physical Products
-                        </label>
-
-                        <label class="flex items-center gap-2 text-sm text-gray-700 cursor-pointer">
-                            <input type="radio" name="category_type" value="digital"
-                                class="w-4 h-4 text-orange-600 focus:ring-orange-500">
-                            Digital Products
-                        </label>
-
-                        <label class="flex items-center gap-2 text-sm text-gray-700 cursor-pointer">
-                            <input type="radio" name="category_type" value="service"
-                                class="w-4 h-4 text-orange-600 focus:ring-orange-500">
-                            Services
-                        </label>
-                    </div>
-                </div>
+               
 
                 {{-- Status --}}
                 <div>

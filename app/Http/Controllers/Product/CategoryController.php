@@ -28,7 +28,6 @@ class CategoryController extends Controller
                 'slug' => 'nullable|string|max:255|unique:categories,slug',
                 'meta_title' => 'nullable|string|max:255',
                 'meta_description' => 'nullable|string|max:500',
-                'meta_keywords' => 'nullable|string|max:255',
                 'image' => 'nullable|image|mimes:jpg,jpeg,png,webp',
                 'description' => 'nullable|string'
             ]);
@@ -48,7 +47,6 @@ class CategoryController extends Controller
                 'slug' => $validated['slug'],
                 'meta_title' => $validated['meta_title'],
                 'meta_description' => $validated['meta_description'],
-                'meta_keywords' => $validated['meta_keywords'],
                 'image' => $validated['image'] ?? null,
                 'description' => $validated['description'],
                 'parent_id' => $validated['parent_id']
@@ -118,7 +116,6 @@ class CategoryController extends Controller
                 'slug' => 'nullable|string',
                 'meta_title' => 'nullable|string',
                 'meta_description' => 'nullable|string',
-                'meta_keywords' => 'nullable|string',
                 'description' => 'nullable|string',
                 'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             ]);

@@ -14,7 +14,6 @@ class Category extends Model
         'discount',
         'meta_title',
         'meta_description',
-        'meta_keywords',
         'image',
         'description',
         'parent_id'

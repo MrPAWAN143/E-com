@@ -257,8 +257,7 @@
                 ['Description', stripHtml(form.description.value)],
                 ['Image', fileInp.files[0] ? fileInp.files[0].name : ''],
                 ['Meta title', form.meta_title.value],
-                ['Meta description', form.meta_description.value],
-                ['Meta keywords', form.meta_keywords.value],
+                ['Meta description', form.meta_description.value]
             ];
             document.getElementById('reviewList').innerHTML = rows.map(([k, v]) =>
                 `<div class="flex gap-4 px-4 py-2">
